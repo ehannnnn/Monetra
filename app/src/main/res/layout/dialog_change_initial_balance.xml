@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@drawable/bg_brutal_card">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/space_grotesk_bold"
+        android:text="Ubah Saldo Awal"
+        android:textColor="@color/monetra_black"
+        android:textSize="18sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/plus_jakarta_sans_regular"
+        android:text="Masukkan nominal saldo awal baru untuk buku keuanganmu."
+        android:textColor="@color/monetra_gray_text"
+        android:textSize="12sp"
+        android:lineSpacingExtra="3dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/space_grotesk_semibold"
+        android:text="Nominal saldo awal"
+        android:textColor="@color/monetra_black"
+        android:textSize="13sp" />
+
+    <EditText
+        android:id="@+id/etInitialBalance"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_brutal_button_white"
+        android:fontFamily="@font/plus_jakarta_sans_semibold"
+        android:hint="Contoh: 5000000"
+        android:inputType="number"
+        android:paddingHorizontal="14dp"
+        android:singleLine="true"
+        android:textColor="@color/monetra_black"
+        android:textColorHint="@color/monetra_gray_text"
+        android:textSize="14sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnCancelBalance"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_brutal_button_white"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/space_grotesk_semibold"
+            android:gravity="center"
+            android:paddingHorizontal="16dp"
+            android:text="Batalkan"
+            android:textColor="@color/monetra_black"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/btnSaveBalance"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_brutal_button_yellow"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/space_grotesk_semibold"
+            android:gravity="center"
+            android:paddingHorizontal="16dp"
+            android:text="Simpan"
+            android:textColor="@color/monetra_black"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+
+</LinearLayout>
