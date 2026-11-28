@@ -36,7 +36,7 @@
         </provider>
 
         <activity
-            android:name=".RegistrasiActivity"
+            android:name=".DashboardActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -64,11 +64,15 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".DashboardActivity"
+            android:name=".RegistrasiActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ChatActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ProfileActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
