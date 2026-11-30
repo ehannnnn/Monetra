@@ -21,6 +21,7 @@ import app.project.monetra.data.CategoryCatalog
 import app.project.monetra.data.FormatUtils
 import app.project.monetra.data.TransactionEntity
 import app.project.monetra.data.TransactionRepository
+import java.util.Calendar
 
 data class TransactionItem(
     val title: String,
@@ -62,22 +63,19 @@ class DashboardActivity : AppCompatActivity() {
         findViewById<View>(R.id.fabCatat).setOnClickListener { openChat() }
         findViewById<View>(R.id.navChat).setOnClickListener { openChat() }
         findViewById<View>(R.id.navStatistik).setOnClickListener {
-            Toast.makeText(this, "Statistik segera hadir", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, StatistikActivity::class.java))
         }
         findViewById<View>(R.id.navProfil).setOnClickListener {
-            Toast.makeText(this, "Profil segera hadir", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, ProfileActivity::class.java))
         }
         findViewById<View>(R.id.btnSeeAllTransactions).setOnClickListener {
-            Toast.makeText(this, "Riwayat lengkap segera hadir", Toast.LENGTH_SHORT).show()
-        }
-        findViewById<View>(R.id.btnMonthFilter).setOnClickListener {
-            Toast.makeText(this, "Filter bulan segera hadir", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, RiwayatActivity::class.java))
         }
         findViewById<View>(R.id.btnNotification).setOnClickListener {
             Toast.makeText(this, "Belum ada notifikasi baru", Toast.LENGTH_SHORT).show()
         }
         findViewById<View>(R.id.btnProfileAvatar).setOnClickListener {
-            Toast.makeText(this, "Profil segera hadir", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, ProfileActivity::class.java))
         }
 
         findViewById<View>(R.id.btnAddCategoryHome)?.setOnClickListener {
@@ -94,6 +92,7 @@ class DashboardActivity : AppCompatActivity() {
         repository.loadAll { transactions ->
             updateSummary(transactions)
             renderRecent(transactions.take(5))
+            renderChart(transactions)
         }
     }
 
@@ -125,6 +124,33 @@ class DashboardActivity : AppCompatActivity() {
 
         rvTransactions.adapter = TransactionAdapter(items)
         tvEmptyTransactions.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
+    }
+
+    private fun renderChart(transactions: List<TransactionEntity>) {
+        val calendar = Calendar.getInstance()
+        val dailyMap = mutableMapOf<Int, Pair<Long, Long>>() // dayOfWeek -> (income, expense)
+        for (i in 1..7) dailyMap[i] = Pair(0L, 0L)
+
+        for (tx in transactions) {
+            calendar.timeInMillis = tx.dateMillis
+            val dow = calendar.get(Calendar.DAY_OF_WEEK) // SUNDAY=1, MONDAY=2, ..., SATURDAY=7
+            val index = if (dow == Calendar.SUNDAY) 7 else dow - 1
+            val current = dailyMap[index] ?: Pair(0L, 0L)
+            if (tx.type == TransactionEntity.TYPE_INCOME) {
+                dailyMap[index] = Pair(current.first + tx.amount, current.second)
+            } else {
+                dailyMap[index] = Pair(current.first, current.second + tx.amount)
+            }
+        }
+
+        val labels = listOf("Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min")
+        val dailyBars = mutableListOf<DailyBarData>()
+        for (i in 1..7) {
+            val pair = dailyMap[i] ?: Pair(0L, 0L)
+            dailyBars.add(DailyBarData(labels[i - 1], pair.first, pair.second))
+        }
+
+        findViewById<DashboardBarChartView>(R.id.dashboardBarChartView).setData(dailyBars)
     }
 
     private fun openChat() {

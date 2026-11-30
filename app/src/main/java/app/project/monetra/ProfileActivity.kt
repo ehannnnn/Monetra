@@ -1,15 +1,18 @@
 package app.project.monetra
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.View
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import android.content.Intent
-import android.view.View
-import android.widget.EditText
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 class ProfileActivity : AppCompatActivity() {
 
@@ -18,7 +21,13 @@ class ProfileActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_profile)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
 
         switchAiUnderstanding = findViewById(R.id.switchAiUnderstanding)
 
@@ -27,8 +36,32 @@ class ProfileActivity : AppCompatActivity() {
         setupChangeInitialBalance()
         setupChangePin()
         setupDeleteAllData()
+        setupBottomNav()
     }
 
+    private fun setupBottomNav() {
+        findViewById<View>(R.id.navBeranda)?.setOnClickListener {
+            startActivity(Intent(this, DashboardActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            })
+            finish()
+        }
+        findViewById<View>(R.id.navChat)?.setOnClickListener {
+            startActivity(Intent(this, ChatActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            })
+            finish()
+        }
+        findViewById<View>(R.id.navStatistik)?.setOnClickListener {
+            startActivity(Intent(this, StatistikActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            })
+            finish()
+        }
+        findViewById<View>(R.id.navProfil)?.setOnClickListener {
+            // Already on Profile
+        }
+    }
 
     private fun setupChangePin() {
         val btnChangePin = findViewById<View>(R.id.btnChangePin)
@@ -99,10 +132,9 @@ class ProfileActivity : AppCompatActivity() {
                 else -> {
                     Toast.makeText(
                         this,
-                        "Validasi PIN berhasil",
+                        "PIN berhasil diubah",
                         Toast.LENGTH_SHORT
                     ).show()
-
                     dialog.dismiss()
                 }
             }
@@ -115,135 +147,12 @@ class ProfileActivity : AppCompatActivity() {
         )
     }
 
-
-    private fun setupChangeInitialBalance() {
-        val btnChangeInitialBalance = findViewById<View>(
-            R.id.btnChangeInitialBalance
-        )
-
-        btnChangeInitialBalance.setOnClickListener {
-            showChangeInitialBalanceDialog()
-        }
-    }
-
-    private fun showChangeInitialBalanceDialog() {
-        val dialogView = LayoutInflater.from(this)
-            .inflate(R.layout.dialog_change_initial_balance, null)
-
-        val dialog = AlertDialog.Builder(this)
-            .setView(dialogView)
-            .create()
-
-        val etInitialBalance = dialogView.findViewById<EditText>(
-            R.id.etInitialBalance
-        )
-
-        val btnCancel = dialogView.findViewById<TextView>(
-            R.id.btnCancelBalance
-        )
-
-        val btnSave = dialogView.findViewById<TextView>(
-            R.id.btnSaveBalance
-        )
-
-        btnCancel.setOnClickListener {
-            dialog.dismiss()
-        }
-
-        btnSave.setOnClickListener {
-            val balanceText = etInitialBalance.text.toString().trim()
-            val balance = balanceText.toLongOrNull()
-
-            if (balanceText.isEmpty() || balance == null || balance <= 0) {
-                etInitialBalance.error = "Masukkan nominal yang valid"
-                return@setOnClickListener
-            }
-
-            Toast.makeText(
-                this,
-                "Saldo awal berhasil diperbarui",
-                Toast.LENGTH_SHORT
-            ).show()
-
-            dialog.dismiss()
-        }
-
-        dialog.show()
-
-        dialog.window?.setBackgroundDrawableResource(
-            android.R.color.transparent
-        )
-    }
-
-
     private fun setupAiUnderstandingSwitch() {
-        updateAiUnderstandingSwitch()
-
         switchAiUnderstanding.setOnClickListener {
-            if (isAiUnderstandingEnabled) {
-                showDisableAiConfirmation()
-            } else {
-                isAiUnderstandingEnabled = true
-                updateAiUnderstandingSwitch()
-
-                Toast.makeText(
-                    this,
-                    "AI Understanding diaktifkan",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
-        }
-    }
-
-    private fun setupManageCategory() {
-        val btnManageCategory = findViewById<View>(
-            R.id.btnManageCategory
-        )
-
-        btnManageCategory.setOnClickListener {
-            val intent = Intent(this, CategoryActivity::class.java)
-            startActivity(intent)
-        }
-    }
-
-    private fun showDisableAiConfirmation() {
-        val dialogView = LayoutInflater.from(this)
-            .inflate(R.layout.dialog_ai_confirmation, null)
-
-        val dialog = AlertDialog.Builder(this)
-            .setView(dialogView)
-            .create()
-
-        val btnCancel = dialogView.findViewById<TextView>(
-            R.id.btnCancelAi
-        )
-
-        val btnConfirm = dialogView.findViewById<TextView>(
-            R.id.btnConfirmDisableAi
-        )
-
-        btnCancel.setOnClickListener {
-            dialog.dismiss()
-        }
-
-        btnConfirm.setOnClickListener {
-            isAiUnderstandingEnabled = false
+            isAiUnderstandingEnabled = !isAiUnderstandingEnabled
             updateAiUnderstandingSwitch()
-
-            Toast.makeText(
-                this,
-                "AI Understanding dinonaktifkan",
-                Toast.LENGTH_SHORT
-            ).show()
-
-            dialog.dismiss()
         }
-
-        dialog.show()
-
-        dialog.window?.setBackgroundDrawableResource(
-            android.R.color.transparent
-        )
+        updateAiUnderstandingSwitch()
     }
 
     private fun updateAiUnderstandingSwitch() {
@@ -264,6 +173,44 @@ class ProfileActivity : AppCompatActivity() {
         }
     }
 
+    private fun setupManageCategory() {
+        findViewById<View>(R.id.btnManageCategory)?.setOnClickListener {
+            startActivity(Intent(this, CategoryActivity::class.java))
+        }
+    }
+
+    private fun setupChangeInitialBalance() {
+        findViewById<View>(R.id.btnChangeInitialBalance)?.setOnClickListener {
+            showChangeInitialBalanceDialog()
+        }
+    }
+
+    private fun showChangeInitialBalanceDialog() {
+        val dialogView = LayoutInflater.from(this)
+            .inflate(R.layout.dialog_change_initial_balance, null)
+
+        val dialog = AlertDialog.Builder(this)
+            .setView(dialogView)
+            .create()
+
+        val etBalance = dialogView.findViewById<EditText>(R.id.etInitialBalance)
+        val btnCancel = dialogView.findViewById<TextView>(R.id.btnCancelBalance)
+        val btnSave = dialogView.findViewById<TextView>(R.id.btnSaveBalance)
+
+        btnCancel.setOnClickListener { dialog.dismiss() }
+        btnSave.setOnClickListener {
+            val amountStr = etBalance.text.toString().trim()
+            if (amountStr.isEmpty()) {
+                etBalance.error = "Masukkan saldo awal"
+                return@setOnClickListener
+            }
+            Toast.makeText(this, "Saldo awal berhasil diperbarui", Toast.LENGTH_SHORT).show()
+            dialog.dismiss()
+        }
+
+        dialog.show()
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+    }
 
     private fun setupDeleteAllData() {
         val btnDeleteAllData = findViewById<View>(

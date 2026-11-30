@@ -122,13 +122,22 @@ class ChatActivity : AppCompatActivity() {
         }
 
         findViewById<android.view.View>(R.id.navBeranda).setOnClickListener {
-            startActivity(Intent(this, DashboardActivity::class.java))
+            startActivity(Intent(this, DashboardActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            })
+            finish()
         }
         findViewById<android.view.View>(R.id.navStatistik).setOnClickListener {
-            Toast.makeText(this, "Statistik segera hadir", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, StatistikActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            })
+            finish()
         }
         findViewById<android.view.View>(R.id.navProfil).setOnClickListener {
-            Toast.makeText(this, "Profil segera hadir", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, ProfileActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            })
+            finish()
         }
         findViewById<android.view.View>(R.id.btnSearch).setOnClickListener {
             Toast.makeText(this, "Pencarian segera hadir", Toast.LENGTH_SHORT).show()
