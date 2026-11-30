@@ -120,18 +120,7 @@
                         android:textSize="12sp" />
                 </LinearLayout>
 
-                <!-- Filter Bulan Ini -->
-                <TextView
-                    android:id="@+id/btnMonthFilter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_pill_outline"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="6dp"
-                    android:text="Bulan ini ⌄"
-                    android:textColor="@color/monetra_black"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+
             </LinearLayout>
 
             <!-- CARD 1: SALDO KAMU -->
@@ -278,298 +267,13 @@
                         android:textColor="@color/monetra_black"
                         android:textSize="15sp"
                         android:textStyle="bold" />
-
-                    <!-- Tab Periode -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="6dp"
-                        android:text="Harian"
-                        android:textColor="@color/monetra_gray_text"
-                        android:textSize="11sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="6dp"
-                        android:background="@drawable/bg_pill_yellow"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="3dp"
-                        android:text="Mingguan"
-                        android:textColor="@color/monetra_black"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Bulanan"
-                        android:textColor="@color/monetra_gray_text"
-                        android:textSize="11sp" />
                 </LinearLayout>
 
-                <!-- Placeholder Bar Chart Mingguan (Sen - Min) -->
-                <LinearLayout
-                    android:id="@+id/chartContainer"
+                <app.project.monetra.DashboardBarChartView
+                    android:id="@+id/dashboardBarChartView"
                     android:layout_width="match_parent"
-                    android:layout_height="110dp"
-                    android:layout_marginTop="16dp"
-                    android:gravity="bottom"
-                    android:orientation="horizontal"
-                    android:weightSum="7">
-
-                    <!-- Contoh Bar Senin -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="bottom|center_horizontal"
-                        android:orientation="vertical">
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:gravity="bottom"
-                            android:orientation="horizontal">
-
-                            <View
-                                android:layout_width="8dp"
-                                android:layout_height="55dp"
-                                android:layout_marginEnd="2dp"
-                                android:background="@color/monetra_green" />
-
-                            <View
-                                android:layout_width="8dp"
-                                android:layout_height="35dp"
-                                android:background="@color/monetra_red" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Sen"
-                            android:textColor="@color/monetra_gray_text"
-                            android:textSize="10sp" />
-                    </LinearLayout>
-
-                    <!-- Contoh Bar Selasa -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="bottom|center_horizontal"
-                        android:orientation="vertical">
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:gravity="bottom"
-                            android:orientation="horizontal">
-
-                            <View
-                                android:layout_width="8dp"
-                                android:layout_height="25dp"
-                                android:layout_marginEnd="2dp"
-                                android:background="@color/monetra_green" />
-
-                            <View
-                                android:layout_width="8dp"
-                                android:layout_height="75dp"
-                                android:background="@color/monetra_red" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Sel"
-                            android:textColor="@color/monetra_gray_text"
-                            android:textSize="10sp" />
-                    </LinearLayout>
-
-                    <!-- Contoh Bar Rabu -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="bottom|center_horizontal"
-                        android:orientation="vertical">
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:gravity="bottom"
-                            android:orientation="horizontal">
-
-                            <View
-                                android:layout_width="8dp"
-                                android:layout_height="70dp"
-                                android:layout_marginEnd="2dp"
-                                android:background="@color/monetra_green" />
-
-                            <View
-                                android:layout_width="8dp"
-                                android:layout_height="40dp"
-                                android:background="@color/monetra_red" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Rab"
-                            android:textColor="@color/monetra_gray_text"
-                            android:textSize="10sp" />
-                    </LinearLayout>
-
-                    <!-- Contoh Bar Kamis -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="bottom|center_horizontal"
-                        android:orientation="vertical">
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:gravity="bottom"
-                            android:orientation="horizontal">
-
-                            <View
-                                android:layout_width="8dp"
-                                android:layout_height="30dp"
-                                android:layout_marginEnd="2dp"
-                                android:background="@color/monetra_green" />
-
-                            <View
-                                android:layout_width="8dp"
-                                android:layout_height="35dp"
-                                android:background="@color/monetra_red" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Kam"
-                            android:textColor="@color/monetra_gray_text"
-                            android:textSize="10sp" />
-                    </LinearLayout>
-
-                    <!-- Contoh Bar Jumat -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="bottom|center_horizontal"
-                        android:orientation="vertical">
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:gravity="bottom"
-                            android:orientation="horizontal">
-
-                            <View
-                                android:layout_width="8dp"
-                                android:layout_height="75dp"
-                                android:layout_marginEnd="2dp"
-                                android:background="@color/monetra_green" />
-
-                            <View
-                                android:layout_width="8dp"
-                                android:layout_height="55dp"
-                                android:background="@color/monetra_red" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Jum"
-                            android:textColor="@color/monetra_gray_text"
-                            android:textSize="10sp" />
-                    </LinearLayout>
-
-                    <!-- Contoh Bar Sabtu -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="bottom|center_horizontal"
-                        android:orientation="vertical">
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:gravity="bottom"
-                            android:orientation="horizontal">
-
-                            <View
-                                android:layout_width="8dp"
-                                android:layout_height="35dp"
-                                android:layout_marginEnd="2dp"
-                                android:background="@color/monetra_green" />
-
-                            <View
-                                android:layout_width="8dp"
-                                android:layout_height="85dp"
-                                android:background="@color/monetra_red" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Sab"
-                            android:textColor="@color/monetra_gray_text"
-                            android:textSize="10sp" />
-                    </LinearLayout>
-
-                    <!-- Contoh Bar Minggu -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="bottom|center_horizontal"
-                        android:orientation="vertical">
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:gravity="bottom"
-                            android:orientation="horizontal">
-
-                            <View
-                                android:layout_width="8dp"
-                                android:layout_height="30dp"
-                                android:layout_marginEnd="2dp"
-                                android:background="@color/monetra_green" />
-
-                            <View
-                                android:layout_width="8dp"
-                                android:layout_height="50dp"
-                                android:background="@color/monetra_red" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Min"
-                            android:textColor="@color/monetra_gray_text"
-                            android:textSize="10sp" />
-                    </LinearLayout>
-                </LinearLayout>
+                    android:layout_height="140dp"
+                    android:layout_marginTop="16dp" />
 
                 <!-- Legend Grafik -->
                 <LinearLayout
@@ -714,33 +418,33 @@
     <LinearLayout
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
-        android:layout_height="68dp"
+        android:layout_height="64dp"
         android:background="@color/monetra_white"
         android:elevation="8dp"
-        android:gravity="center"
         android:orientation="horizontal"
-        android:paddingHorizontal="12dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <!-- Tab 1: Beranda (Active) -->
         <LinearLayout
             android:id="@+id/navBeranda"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:background="@drawable/bg_nav_active"
             android:gravity="center"
             android:orientation="vertical">
 
             <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@android:drawable/ic_menu_compass"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Beranda"
+                android:src="@drawable/ic_home_monetra"
                 app:tint="@color/monetra_black" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
                 android:text="Beranda"
                 android:textColor="@color/monetra_black"
                 android:textSize="10sp"
@@ -751,20 +455,22 @@
         <LinearLayout
             android:id="@+id/navChat"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
 
             <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@android:drawable/sym_action_chat"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Chat"
+                android:src="@drawable/ic_chat_monetra"
                 app:tint="@color/monetra_gray_text" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
                 android:text="Chat"
                 android:textColor="@color/monetra_gray_text"
                 android:textSize="10sp" />
@@ -774,20 +480,22 @@
         <LinearLayout
             android:id="@+id/navStatistik"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
 
             <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@android:drawable/ic_menu_sort_by_size"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Statistik"
+                android:src="@drawable/ic_chart_monetra"
                 app:tint="@color/monetra_gray_text" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
                 android:text="Statistik"
                 android:textColor="@color/monetra_gray_text"
                 android:textSize="10sp" />
@@ -797,20 +505,22 @@
         <LinearLayout
             android:id="@+id/navProfil"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
 
             <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@android:drawable/ic_menu_myplaces"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Profil"
+                android:src="@drawable/ic_user_outline"
                 app:tint="@color/monetra_gray_text" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
                 android:text="Profil"
                 android:textColor="@color/monetra_gray_text"
                 android:textSize="10sp" />
