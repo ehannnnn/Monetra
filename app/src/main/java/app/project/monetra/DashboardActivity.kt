@@ -17,6 +17,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import app.project.monetra.data.AccountRepository
 import app.project.monetra.data.CategoryCatalog
 import app.project.monetra.data.FormatUtils
 import app.project.monetra.data.TransactionEntity
@@ -35,6 +36,7 @@ data class TransactionItem(
 class DashboardActivity : AppCompatActivity() {
 
     private lateinit var repository: TransactionRepository
+    private lateinit var accountRepository: AccountRepository
     private lateinit var rvTransactions: RecyclerView
     private lateinit var tvEmptyTransactions: TextView
     private lateinit var tvTotalBalance: TextView
@@ -52,6 +54,7 @@ class DashboardActivity : AppCompatActivity() {
         }
 
         repository = TransactionRepository(this)
+        accountRepository = AccountRepository(this)
         rvTransactions = findViewById(R.id.rvRecentTransactions)
         tvEmptyTransactions = findViewById(R.id.tvEmptyTransactions)
         tvTotalBalance = findViewById(R.id.tvTotalBalance)
@@ -89,14 +92,19 @@ class DashboardActivity : AppCompatActivity() {
     }
 
     private fun loadTransactions() {
-        repository.loadAll { transactions ->
-            updateSummary(transactions)
-            renderRecent(transactions.take(5))
-            renderChart(transactions)
+        accountRepository.getUser { user ->
+            if (user != null) {
+                findViewById<TextView>(R.id.tvGreeting).text = "Halo, ${user.name} 👋"
+            }
+            repository.loadAll { transactions ->
+                updateSummary(transactions, user?.initialBalance ?: 0L)
+                renderRecent(transactions.take(5))
+                renderChart(transactions)
+            }
         }
     }
 
-    private fun updateSummary(transactions: List<TransactionEntity>) {
+    private fun updateSummary(transactions: List<TransactionEntity>, initialBalance: Long) {
         val income = transactions
             .filter { it.type == TransactionEntity.TYPE_INCOME }
             .sumOf { it.amount }
@@ -104,7 +112,7 @@ class DashboardActivity : AppCompatActivity() {
             .filter { it.type == TransactionEntity.TYPE_EXPENSE }
             .sumOf { it.amount }
 
-        tvTotalBalance.text = FormatUtils.rupiah(income - expense)
+        tvTotalBalance.text = FormatUtils.rupiah(initialBalance + income - expense)
         tvTotalIncome.text = FormatUtils.rupiah(income)
         tvTotalExpense.text = FormatUtils.rupiah(expense)
     }

@@ -1,8 +1,12 @@
 package app.project.monetra
 
+import android.content.Intent
 import android.os.Bundle
+import android.os.CountDownTimer
+import android.view.LayoutInflater
 import android.view.View
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
 import android.widget.ImageButton
@@ -15,6 +19,9 @@ import android.os.Handler
 import android.os.Looper
 import android.animation.ValueAnimator
 import android.view.animation.OvershootInterpolator
+import app.project.monetra.data.AccountRepository
+import app.project.monetra.data.SessionManager
+
 class LoginActivity : AppCompatActivity() {
 
     private val pinInput = StringBuilder()
@@ -35,16 +42,52 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var errorLayout: View
     private lateinit var errorText: TextView
 
+    private lateinit var repository: AccountRepository
+    private lateinit var session: SessionManager
+    private val btnUnlock by lazy { findViewById<AppCompatButton>(R.id.btnUnlock) }
+    private var lockTimer: CountDownTimer? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
+
+        repository = AccountRepository(this)
+        session = SessionManager(this)
 
         initViews()
         setupKeypad()
         setupUnlockButton()
         setupFingerprint()
+        setupForgotPin()
 
         updatePinIndicators()
+        showGreetingOrRegister()
+
+        val remaining = session.lockRemainingMs()
+        if (remaining > 0) startLockCountdown(remaining)
+    }
+
+    override fun onDestroy() {
+        lockTimer?.cancel()
+        super.onDestroy()
+    }
+
+    private fun showGreetingOrRegister() {
+        repository.getUser { user ->
+            if (user == null) {
+                // Belum ada akun di perangkat ini.
+                startActivity(Intent(this, RegistrasiActivity::class.java))
+                finish()
+            } else {
+                findViewById<TextView>(R.id.tvGreetingTitle).text = "Halo lagi, ${user.name}!"
+            }
+        }
+    }
+
+    private fun completeLogin() {
+        session.unlock()
+        startActivity(Intent(this, DashboardActivity::class.java))
+        finish()
     }
 
     private fun setupFingerprint() {
@@ -103,11 +146,8 @@ class LoginActivity : AppCompatActivity() {
                 ) {
                     super.onAuthenticationSucceeded(result)
 
-                    Toast.makeText(
-                        this@LoginActivity,
-                        "Autentikasi biometrik berhasil!",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    session.resetAttempts()
+                    completeLogin()
                 }
 
                 override fun onAuthenticationFailed() {
@@ -330,12 +370,87 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun setupUnlockButton() {
-        findViewById<AppCompatButton>(R.id.btnUnlock).setOnClickListener {
+        btnUnlock.setOnClickListener {
+            val lockRemaining = session.lockRemainingMs()
+            if (lockRemaining > 0) {
+                startLockCountdown(lockRemaining)
+                return@setOnClickListener
+            }
+
             if (pinInput.length < 6) {
                 showError("Masukkan PIN lengkap 6 digit.")
-            } else {
-                showError("PIN sudah lengkap. Verifikasi belum diaktifkan.")
+                return@setOnClickListener
             }
+
+            btnUnlock.isEnabled = false
+            repository.verifyPin(pinInput.toString()) { isCorrect ->
+                btnUnlock.isEnabled = true
+                if (isCorrect) {
+                    session.resetAttempts()
+                    completeLogin()
+                } else {
+                    onWrongPin()
+                }
+            }
+        }
+    }
+
+    private fun onWrongPin() {
+        val attemptsLeft = session.recordFailedAttempt()
+
+        pinInput.clear()
+        updatePinIndicators()
+
+        if (attemptsLeft == 0) {
+            startLockCountdown(session.lockRemainingMs())
+        } else {
+            showError("PIN salah. Sisa percobaan: $attemptsLeft.")
+        }
+    }
+
+    private fun startLockCountdown(remainingMs: Long) {
+        lockTimer?.cancel()
+        btnUnlock.isEnabled = false
+
+        lockTimer = object : CountDownTimer(remainingMs, 1000) {
+            override fun onTick(millisUntilFinished: Long) {
+                val seconds = (millisUntilFinished + 999) / 1000
+                showError("Terlalu banyak percobaan. Coba lagi dalam $seconds detik.")
+            }
+
+            override fun onFinish() {
+                lockTimer = null
+                btnUnlock.isEnabled = true
+                hideError()
+            }
+        }.start()
+    }
+
+    private fun setupForgotPin() {
+        findViewById<View>(R.id.tvForgotPinLink).setOnClickListener {
+            val dialogView = LayoutInflater.from(this)
+                .inflate(R.layout.dialog_delete_all_data, null)
+
+            val dialog = AlertDialog.Builder(this)
+                .setView(dialogView)
+                .create()
+
+            dialogView.findViewById<TextView>(R.id.btnCancelDelete).setOnClickListener {
+                dialog.dismiss()
+            }
+
+            dialogView.findViewById<TextView>(R.id.btnConfirmDelete).setOnClickListener {
+                dialog.dismiss()
+                repository.deleteAllData {
+                    startActivity(Intent(this, RegistrasiActivity::class.java).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    })
+                    finish()
+                }
+            }
+
+            dialog.show()
+            dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
         }
     }
 
@@ -345,6 +460,8 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun hideError() {
+        // Selama login ditahan, pesan hitung mundur tidak boleh hilang.
+        if (lockTimer != null) return
         errorLayout.visibility = View.GONE
     }
 }

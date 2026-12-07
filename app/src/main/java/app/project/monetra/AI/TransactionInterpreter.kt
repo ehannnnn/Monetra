@@ -6,17 +6,18 @@ import app.project.monetra.data.FormatUtils
 import java.util.concurrent.Executors
 
 class TransactionInterpreter(
-    private val geminiClient: GeminiClient
+    private val geminiClient: GeminiClient,
+    private val isAiEnabled: () -> Boolean = { true }
 ) {
     private val executor = Executors.newSingleThreadExecutor()
     private val mainHandler = Handler(Looper.getMainLooper())
 
-    fun isAiConfigured(): Boolean = geminiClient.isConfigured()
+    fun isAiConfigured(): Boolean = geminiClient.isConfigured() && isAiEnabled()
 
     fun interpret(text: String, onResult: (TransactionDraft) -> Unit) {
         executor.execute {
             val ruleDraft = RuleBasedParser.parse(text)
-            val aiDraft = if (geminiClient.isConfigured()) {
+            val aiDraft = if (isAiConfigured()) {
                 geminiClient.interpret(text)
             } else {
                 null
