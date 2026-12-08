@@ -22,6 +22,7 @@ import app.project.monetra.ai.GeminiClient
 import app.project.monetra.ai.TransactionDraft
 import app.project.monetra.ai.TransactionInterpreter
 import app.project.monetra.data.CategoryCatalog
+import app.project.monetra.data.SessionManager
 import app.project.monetra.data.TransactionRepository
 
 class ChatActivity : AppCompatActivity() {
@@ -72,8 +73,10 @@ class ChatActivity : AppCompatActivity() {
         }
 
         repository = TransactionRepository(this)
+        val session = SessionManager(this)
         interpreter = TransactionInterpreter(
-            GeminiClient(BuildConfig.GEMINI_API_KEY, BuildConfig.GEMINI_MODEL)
+            GeminiClient(BuildConfig.GEMINI_API_KEY, BuildConfig.GEMINI_MODEL),
+            isAiEnabled = { session.isAiEnabled }
         )
 
         bindViews()

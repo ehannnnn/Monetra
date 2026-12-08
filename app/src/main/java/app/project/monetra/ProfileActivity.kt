@@ -2,6 +2,7 @@ package app.project.monetra
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.EditText
@@ -13,11 +14,22 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import app.project.monetra.data.AccountRepository
+import app.project.monetra.data.SessionManager
+import app.project.monetra.data.TransactionRepository
+import app.project.monetra.data.UserEntity
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class ProfileActivity : AppCompatActivity() {
 
     private lateinit var switchAiUnderstanding: FrameLayout
     private var isAiUnderstandingEnabled = true
+
+    private lateinit var accountRepository: AccountRepository
+    private lateinit var session: SessionManager
+    private var currentUser: UserEntity? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,14 +41,81 @@ class ProfileActivity : AppCompatActivity() {
             insets
         }
 
+        accountRepository = AccountRepository(this)
+        session = SessionManager(this)
+        isAiUnderstandingEnabled = session.isAiEnabled
+
         switchAiUnderstanding = findViewById(R.id.switchAiUnderstanding)
 
         setupAiUnderstandingSwitch()
+        setupEditName()
         setupManageCategory()
         setupChangeInitialBalance()
         setupChangePin()
         setupDeleteAllData()
         setupBottomNav()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadProfile()
+    }
+
+    private fun loadProfile() {
+        accountRepository.getUser { user ->
+            if (user == null) return@getUser
+            currentUser = user
+
+            val initial = user.name.firstOrNull()?.uppercase() ?: "?"
+            val joinDate = SimpleDateFormat("MMM yyyy", Locale("id", "ID"))
+                .format(Date(user.createdAt))
+
+            findViewById<TextView>(R.id.tvProfileName).text = user.name
+            findViewById<TextView>(R.id.tvProfileInitial).text = initial
+            findViewById<TextView>(R.id.btnProfileAvatar).text = initial
+            findViewById<TextView>(R.id.tvJoinDate).text = "Sejak $joinDate"
+        }
+
+        TransactionRepository(this).loadAll { transactions ->
+            findViewById<TextView>(R.id.tvTransactionCount).text = "${transactions.size} Transaksi"
+        }
+    }
+
+    private fun setupEditName() {
+        findViewById<View>(R.id.btnEditProfile)?.setOnClickListener {
+            showEditNameDialog()
+        }
+    }
+
+    private fun showEditNameDialog() {
+        val user = currentUser ?: return
+
+        val etName = EditText(this).apply {
+            setText(user.name)
+            setSelection(text.length)
+            hint = "Nama panggilan kamu"
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS
+        }
+
+        val padding = (20 * resources.displayMetrics.density).toInt()
+        val container = FrameLayout(this).apply {
+            setPadding(padding, padding / 2, padding, 0)
+            addView(etName)
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle("Ubah nama")
+            .setView(container)
+            .setNegativeButton("Batal", null)
+            .setPositiveButton("Simpan") { _, _ ->
+                val newName = etName.text.toString().trim()
+                if (newName.isEmpty()) {
+                    Toast.makeText(this, "Nama tidak boleh kosong", Toast.LENGTH_SHORT).show()
+                } else {
+                    accountRepository.updateName(newName) { loadProfile() }
+                }
+            }
+            .show()
     }
 
     private fun setupBottomNav() {
@@ -59,7 +138,6 @@ class ProfileActivity : AppCompatActivity() {
             finish()
         }
         findViewById<View>(R.id.navProfil)?.setOnClickListener {
-            // Already on Profile
         }
     }
 
@@ -130,12 +208,18 @@ class ProfileActivity : AppCompatActivity() {
                 }
 
                 else -> {
-                    Toast.makeText(
-                        this,
-                        "PIN berhasil diubah",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                    dialog.dismiss()
+                    accountRepository.changePin(currentPin, newPin) { success ->
+                        if (success) {
+                            Toast.makeText(
+                                this,
+                                "PIN berhasil diubah",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                            dialog.dismiss()
+                        } else {
+                            etCurrentPin.error = "PIN lama salah"
+                        }
+                    }
                 }
             }
         }
@@ -150,6 +234,7 @@ class ProfileActivity : AppCompatActivity() {
     private fun setupAiUnderstandingSwitch() {
         switchAiUnderstanding.setOnClickListener {
             isAiUnderstandingEnabled = !isAiUnderstandingEnabled
+            session.isAiEnabled = isAiUnderstandingEnabled
             updateAiUnderstandingSwitch()
         }
         updateAiUnderstandingSwitch()
@@ -194,6 +279,7 @@ class ProfileActivity : AppCompatActivity() {
             .create()
 
         val etBalance = dialogView.findViewById<EditText>(R.id.etInitialBalance)
+        currentUser?.initialBalance?.takeIf { it > 0 }?.let { etBalance.setText(it.toString()) }
         val btnCancel = dialogView.findViewById<TextView>(R.id.btnCancelBalance)
         val btnSave = dialogView.findViewById<TextView>(R.id.btnSaveBalance)
 
@@ -204,8 +290,15 @@ class ProfileActivity : AppCompatActivity() {
                 etBalance.error = "Masukkan saldo awal"
                 return@setOnClickListener
             }
-            Toast.makeText(this, "Saldo awal berhasil diperbarui", Toast.LENGTH_SHORT).show()
-            dialog.dismiss()
+            val amount = amountStr.filter { it.isDigit() }.toLongOrNull()
+            if (amount == null) {
+                etBalance.error = "Nominal tidak valid"
+                return@setOnClickListener
+            }
+            accountRepository.updateInitialBalance(amount) {
+                Toast.makeText(this, "Saldo awal berhasil diperbarui", Toast.LENGTH_SHORT).show()
+                dialog.dismiss()
+            }
         }
 
         dialog.show()
@@ -243,13 +336,13 @@ class ProfileActivity : AppCompatActivity() {
         }
 
         btnConfirm.setOnClickListener {
-            Toast.makeText(
-                this,
-                "Fitur hapus data belum tersedia",
-                Toast.LENGTH_SHORT
-            ).show()
-
             dialog.dismiss()
+            accountRepository.deleteAllData {
+                startActivity(Intent(this, RegistrasiActivity::class.java).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                })
+                finish()
+            }
         }
 
         dialog.show()
