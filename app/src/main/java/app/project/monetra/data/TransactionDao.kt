@@ -28,4 +28,7 @@ interface TransactionDao {
 
     @Query("DELETE FROM transactions WHERE id = :id")
     fun deleteById(id: Long)
+
+    @Query("DELETE FROM transactions")
+    fun deleteAll()
 }

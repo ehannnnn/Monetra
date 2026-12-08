@@ -1,5 +1,6 @@
 package app.project.monetra.ai
 
+import android.util.Log
 import app.project.monetra.data.CategoryCatalog
 import app.project.monetra.data.TransactionEntity
 import org.json.JSONArray
@@ -16,6 +17,10 @@ class GeminiClient(
 ) {
     fun isConfigured(): Boolean = apiKey.isNotBlank()
 
+    private companion object {
+        const val TAG = "GeminiClient"
+    }
+
     fun interpret(text: String, now: Long = System.currentTimeMillis()): TransactionDraft? {
         if (!isConfigured()) return null
 
@@ -26,6 +31,7 @@ class GeminiClient(
                 readTimeout = 8_000
                 doOutput = true
                 setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                setRequestProperty("x-goog-api-key", apiKey)
             }
 
             val payload = JSONObject().apply {
@@ -62,7 +68,8 @@ class GeminiClient(
             connection.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
 
             if (connection.responseCode !in 200..299) {
-                connection.errorStream?.close()
+                val errorBody = connection.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
+                Log.w(TAG, "Gemini HTTP ${connection.responseCode}: ${errorBody.take(300)}")
                 connection.disconnect()
                 return null
             }
@@ -80,13 +87,14 @@ class GeminiClient(
             if (rawText.isBlank()) return null
 
             parseDraft(JSONObject(stripCodeFence(rawText)), now)
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "Gemini gagal: ${e.javaClass.simpleName}: ${e.message}")
             null
         }
     }
 
     private fun endpoint(): String =
-        "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$apiKey"
+        "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent"
 
     private fun parseDraft(json: JSONObject, now: Long): TransactionDraft {
         val type = when (json.optString("type").uppercase(Locale.US)) {
