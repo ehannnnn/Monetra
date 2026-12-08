@@ -86,7 +86,11 @@ class LoginActivity : AppCompatActivity() {
 
     private fun completeLogin() {
         session.unlock()
-        startActivity(Intent(this, DashboardActivity::class.java))
+        startActivity(
+            Intent(this, MainActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+        )
         finish()
     }
 

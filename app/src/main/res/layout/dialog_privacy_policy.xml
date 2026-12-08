@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="420dp"
+    android:fillViewport="true"
+    android:background="@drawable/bg_brutal_card">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/space_grotesk_bold"
+            android:text="Kebijakan Privasi"
+            android:textColor="@color/monetra_black"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/plus_jakarta_sans_regular"
+            android:text="Terakhir diperbarui: Desember 2026"
+            android:textColor="@color/monetra_gray_text"
+            android:textSize="11sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:fontFamily="@font/space_grotesk_bold"
+            android:text="1. Data yang Disimpan"
+            android:textColor="@color/monetra_black"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/plus_jakarta_sans_regular"
+            android:lineSpacingExtra="3dp"
+            android:text="Monetra menyimpan informasi akun, PIN dalam bentuk hash, saldo awal, serta catatan transaksi seperti nominal, kategori, deskripsi, dan tanggal. Data tersebut disimpan secara lokal pada perangkat melalui database Room."
+            android:textColor="@color/monetra_gray_text"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/space_grotesk_bold"
+            android:text="2. Penggunaan AI"
+            android:textColor="@color/monetra_black"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/plus_jakarta_sans_regular"
+            android:lineSpacingExtra="3dp"
+            android:text="Jika fitur Pemahaman AI diaktifkan, teks transaksi yang kamu masukkan dapat dikirim ke layanan Google Gemini untuk membantu mengenali informasi transaksi. Jika fitur ini dinonaktifkan, aplikasi menggunakan pemrosesan teks lokal yang tersedia di perangkat."
+            android:textColor="@color/monetra_gray_text"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/space_grotesk_bold"
+            android:text="3. Keamanan Data"
+            android:textColor="@color/monetra_black"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/plus_jakarta_sans_regular"
+            android:lineSpacingExtra="3dp"
+            android:text="PIN akun tidak disimpan sebagai teks biasa, melainkan diproses menggunakan mekanisme hashing. Keamanan perangkat tetap penting untuk melindungi data yang tersimpan secara lokal."
+            android:textColor="@color/monetra_gray_text"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/space_grotesk_bold"
+            android:text="4. Penghapusan Data"
+            android:textColor="@color/monetra_black"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/plus_jakarta_sans_regular"
+            android:lineSpacingExtra="3dp"
+            android:text="Kamu dapat menggunakan fitur Hapus Semua Data untuk menghapus akun dan catatan transaksi yang tersimpan secara lokal melalui aplikasi."
+            android:textColor="@color/monetra_gray_text"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:text="Dengan menggunakan Monetra, kamu memahami cara aplikasi menyimpan dan memproses data sebagaimana dijelaskan di atas."
+            android:textColor="@color/monetra_black"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/btnClosePrivacy"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/bg_brutal_button_yellow"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/space_grotesk_semibold"
+            android:gravity="center"
+            android:text="Mengerti"
+            android:textColor="@color/monetra_black"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+</ScrollView>
