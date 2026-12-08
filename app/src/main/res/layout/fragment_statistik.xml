@@ -41,6 +41,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
+                android:fontFamily="@font/space_grotesk_bold"
                 android:text="Beranda"
                 android:textColor="@color/monetra_black"
                 android:textSize="12sp"
@@ -53,31 +54,15 @@
             android:layout_weight="1" />
 
         <ImageView
-            android:id="@+id/btnNotificationStat"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:layout_marginEnd="10dp"
-            android:background="@drawable/bg_pill_outline"
+            android:id="@+id/btnNotification"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_brutal_button_white"
             android:contentDescription="Notifikasi"
             android:padding="9dp"
             android:src="@drawable/ic_bell_monetra"
             app:tint="@color/monetra_black" />
-
-        <FrameLayout
-            android:id="@+id/btnProfileAvatarStat"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:background="@drawable/bg_pill_outline"
-            android:backgroundTint="#FEF9C3">
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_gravity="center"
-                android:contentDescription="Profil"
-                android:src="@drawable/ic_user_outline"
-                app:tint="@color/monetra_black" />
-        </FrameLayout>
     </LinearLayout>
 
     <ScrollView
@@ -85,7 +70,7 @@
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:paddingBottom="80dp"
-        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerStat">
 
         <LinearLayout
@@ -111,6 +96,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/space_grotesk_bold"
                         android:text="Statistik"
                         android:textColor="@color/monetra_black"
                         android:textSize="26sp"
@@ -121,10 +107,11 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:background="@drawable/bg_pill_green"
+                        android:fontFamily="@font/plus_jakarta_sans_bold"
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="3dp"
                         android:text="Aktif"
-                        android:textColor="@color/monetra_green"
+                        android:textColor="@color/monetra_black"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -140,6 +127,7 @@
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_pill_outline"
                     android:drawablePadding="6dp"
+                    android:fontFamily="@font/plus_jakarta_sans_semibold"
                     android:gravity="center_vertical"
                     android:paddingHorizontal="12dp"
                     android:paddingVertical="8dp"
@@ -164,6 +152,7 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
+                    android:fontFamily="@font/space_grotesk_semibold"
                     android:gravity="center"
                     android:text="Minggu ini"
                     android:textColor="@color/monetra_black"
@@ -176,6 +165,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:background="@drawable/bg_brutal_button_purple"
+                    android:fontFamily="@font/space_grotesk_semibold"
                     android:gravity="center"
                     android:text="Bulan ini"
                     android:textColor="@color/monetra_white"
@@ -202,6 +192,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:fontFamily="@font/plus_jakarta_sans_bold"
                         android:text="RINGKASAN ARUS KAS"
                         android:textColor="@color/monetra_gray_text"
                         android:textSize="11sp"
@@ -225,6 +216,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/plus_jakarta_sans_medium"
                         android:text="↓ Pemasukan"
                         android:textColor="@color/monetra_black"
                         android:textSize="13sp" />
@@ -238,6 +230,7 @@
                         android:id="@+id/tvStatIncome"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/space_grotesk_bold"
                         android:text="+Rp0"
                         android:textColor="@color/monetra_green"
                         android:textSize="14sp"
@@ -254,6 +247,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/plus_jakarta_sans_medium"
                         android:text="↑ Pengeluaran"
                         android:textColor="@color/monetra_black"
                         android:textSize="13sp" />
@@ -267,6 +261,7 @@
                         android:id="@+id/tvStatExpense"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/space_grotesk_bold"
                         android:text="-Rp0"
                         android:textColor="@color/monetra_red"
                         android:textSize="14sp"
@@ -294,6 +289,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/space_grotesk_semibold"
                             android:text="Selisih  "
                             android:textColor="@color/monetra_black"
                             android:textSize="13sp"
@@ -304,10 +300,11 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_pill_green"
+                            android:fontFamily="@font/plus_jakarta_sans_bold"
                             android:paddingHorizontal="8dp"
                             android:paddingVertical="2dp"
                             android:text="Surplus"
-                            android:textColor="@color/monetra_green"
+                            android:textColor="@color/monetra_black"
                             android:textSize="10sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -321,6 +318,7 @@
                         android:id="@+id/tvStatNet"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/space_grotesk_bold"
                         android:text="Rp0"
                         android:textColor="@color/monetra_black"
                         android:textSize="15sp"
@@ -328,7 +326,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- PENGELUARAN PER KATEGORI (Donut Chart) -->
+            <!-- PENGELUARAN PER KATEGORI -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -347,6 +345,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:fontFamily="@font/space_grotesk_semibold"
                         android:text="Pengeluaran per kategori"
                         android:textColor="@color/monetra_black"
                         android:textSize="16sp"
@@ -356,6 +355,7 @@
                         android:id="@+id/tvCategoryCountStat"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/plus_jakarta_sans_regular"
                         android:text="0 Kategori"
                         android:textColor="@color/monetra_gray_text"
                         android:textSize="12sp" />
@@ -382,6 +382,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/plus_jakarta_sans_bold"
                             android:text="TOTAL KELUAR"
                             android:textColor="@color/monetra_gray_text"
                             android:textSize="10sp"
@@ -391,6 +392,7 @@
                             android:id="@+id/tvTotalKeluarStat"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/space_grotesk_bold"
                             android:text="Rp0"
                             android:textColor="@color/monetra_black"
                             android:textSize="15sp"
@@ -398,7 +400,7 @@
                     </LinearLayout>
                 </FrameLayout>
 
-                <!-- Container for category breakdown items -->
+                <!-- Category Breakdown -->
                 <LinearLayout
                     android:id="@+id/layoutCategoryBreakdown"
                     android:layout_width="match_parent"
@@ -426,6 +428,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_brutal_button_yellow"
+                        android:fontFamily="@font/plus_jakarta_sans_bold"
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="3dp"
                         android:text="TERTINGGI"
@@ -443,6 +446,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_pill_yellow"
+                        android:fontFamily="@font/plus_jakarta_sans_bold"
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="3dp"
                         android:text="0% porsi"
@@ -455,6 +459,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
+                    android:fontFamily="@font/plus_jakarta_sans_bold"
                     android:text="KATEGORI PENGELUARAN TERBESAR"
                     android:textColor="@color/monetra_gray_text"
                     android:textSize="10sp"
@@ -498,6 +503,7 @@
                             android:id="@+id/tvHighestCatName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/space_grotesk_semibold"
                             android:text="Belum ada data"
                             android:textColor="@color/monetra_black"
                             android:textSize="14sp"
@@ -507,6 +513,7 @@
                             android:id="@+id/tvHighestCatMeta"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/plus_jakarta_sans_regular"
                             android:text="Total 0 transaksi"
                             android:textColor="@color/monetra_gray_text"
                             android:textSize="11sp" />
@@ -522,6 +529,7 @@
                             android:id="@+id/tvHighestCatAmount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/space_grotesk_bold"
                             android:text="Rp0"
                             android:textColor="@color/monetra_red"
                             android:textSize="14sp"
@@ -531,6 +539,7 @@
                             android:id="@+id/tvHighestCatSubAmount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/plus_jakarta_sans_regular"
                             android:text="dari Rp0"
                             android:textColor="@color/monetra_gray_text"
                             android:textSize="10sp" />
@@ -543,6 +552,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:background="@drawable/bg_pill_outline"
+                    android:fontFamily="@font/plus_jakarta_sans_regular"
                     android:padding="10dp"
                     android:text="💡 Belum ada catatan pengeluaran untuk dianalisis."
                     android:textColor="@color/monetra_black"
@@ -573,6 +583,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/space_grotesk_semibold"
                             android:text="Tren Mingguan"
                             android:textColor="@color/monetra_black"
                             android:textSize="16sp"
@@ -581,6 +592,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/plus_jakarta_sans_regular"
                             android:text="Pemasukan vs Pengeluaran"
                             android:textColor="@color/monetra_gray_text"
                             android:textSize="11sp" />
@@ -603,6 +615,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="4dp"
                             android:layout_marginEnd="8dp"
+                            android:fontFamily="@font/plus_jakarta_sans_medium"
                             android:text="Masuk"
                             android:textColor="@color/monetra_black"
                             android:textSize="10sp" />
@@ -617,6 +630,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="4dp"
+                            android:fontFamily="@font/plus_jakarta_sans_medium"
                             android:text="Keluar"
                             android:textColor="@color/monetra_black"
                             android:textSize="10sp" />
@@ -637,6 +651,7 @@
                 android:layout_height="50dp"
                 android:layout_marginTop="16dp"
                 android:background="@drawable/bg_brutal_card"
+                android:fontFamily="@font/space_grotesk_semibold"
                 android:gravity="center"
                 android:paddingHorizontal="16dp"
                 android:text="Lihat riwayat transaksi lengkap"
@@ -647,114 +662,5 @@
 
         </LinearLayout>
     </ScrollView>
-
-    <!-- Bottom Navigation Bar -->
-    <LinearLayout
-        android:id="@+id/bottomNav"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:background="@color/monetra_white"
-        android:elevation="8dp"
-        android:orientation="horizontal"
-        app:layout_constraintBottom_toBottomOf="parent">
-
-        <LinearLayout
-            android:id="@+id/navBeranda"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Beranda"
-                android:src="@drawable/ic_home_monetra"
-                app:tint="@color/monetra_gray_text" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Beranda"
-                android:textColor="@color/monetra_gray_text"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/navChat"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Chat"
-                android:src="@drawable/ic_chat_monetra"
-                app:tint="@color/monetra_gray_text" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Chat"
-                android:textColor="@color/monetra_gray_text"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/navStatistik"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@drawable/bg_nav_active"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Statistik"
-                android:src="@drawable/ic_chart_monetra"
-                app:tint="@color/monetra_black" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Statistik"
-                android:textColor="@color/monetra_black"
-                android:textSize="10sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/navProfil"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Profil"
-                android:src="@drawable/ic_user_outline"
-                app:tint="@color/monetra_gray_text" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Profil"
-                android:textColor="@color/monetra_gray_text"
-                android:textSize="10sp" />
-        </LinearLayout>
-    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

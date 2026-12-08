@@ -12,6 +12,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import app.project.monetra.data.AccountRepository
 import app.project.monetra.data.SessionManager
+import android.text.InputType
 
 class RegistrasiActivity : AppCompatActivity() {
 
@@ -43,11 +44,61 @@ class RegistrasiActivity : AppCompatActivity() {
         etConfirmPin = findViewById(R.id.etConfirmPin)
         etSaldo = findViewById(R.id.etSaldo)
         btnStart = findViewById(R.id.btnStartAdventure)
+        setupPinVisibility()
 
         btnStart.setOnClickListener { submit() }
         findViewById<View>(R.id.tvLoginLink).setOnClickListener { openLoginIfAccountExists() }
     }
 
+    private fun setupPinVisibility() {
+        fun setupToggle(editText: EditText) {
+            var isVisible = false
+
+            fun updateIcon() {
+                editText.setCompoundDrawablesWithIntrinsicBounds(
+                    0,
+                    0,
+                    if (isVisible) R.drawable.ic_eye_off else R.drawable.ic_eye,
+                    0
+                )
+            }
+
+            updateIcon()
+
+            editText.setOnTouchListener { _, event ->
+                if (event.action == android.view.MotionEvent.ACTION_UP) {
+                    val drawableEnd = editText.compoundDrawables[2]
+
+                    if (drawableEnd != null &&
+                        event.x >= editText.width - editText.paddingRight - drawableEnd.bounds.width()
+                    ) {
+                        isVisible = !isVisible
+
+                        val cursorPosition = editText.selectionStart
+
+                        editText.inputType = if (isVisible) {
+                            InputType.TYPE_CLASS_NUMBER
+                        } else {
+                            InputType.TYPE_CLASS_NUMBER or
+                                    InputType.TYPE_NUMBER_VARIATION_PASSWORD
+                        }
+
+                        updateIcon()
+
+                        if (cursorPosition >= 0) {
+                            editText.setSelection(cursorPosition.coerceAtMost(editText.text.length))
+                        }
+
+                        return@setOnTouchListener true
+                    }
+                }
+                false
+            }
+        }
+
+        setupToggle(etPin)
+        setupToggle(etConfirmPin)
+    }
     private fun submit() {
         val name = etNama.text.toString().trim()
         val pin = etPin.text.toString()
@@ -69,7 +120,7 @@ class RegistrasiActivity : AppCompatActivity() {
                 btnStart.isEnabled = false
                 repository.register(name, pin, balance) {
                     session.unlock()
-                    startActivity(Intent(this, ChatActivity::class.java).apply {
+                    startActivity(Intent(this, MainActivity::class.java).apply {
                         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                     })
                     finish()

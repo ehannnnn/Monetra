@@ -48,8 +48,17 @@ class RiwayatActivity : AppCompatActivity() {
         etSearchRiwayat = findViewById(R.id.etSearchRiwayat)
 
         findViewById<View>(R.id.btnBackRiwayat).setOnClickListener { finish() }
+
         findViewById<View>(R.id.btnAddTransactionRiwayat).setOnClickListener {
-            startActivity(Intent(this, TransaksiManual::class.java))
+            startActivity(
+                Intent(this, MainActivity::class.java).apply {
+                    putExtra(MainActivity.EXTRA_OPEN_CHAT, true)
+                    addFlags(
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                                Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    )
+                }
+            )
         }
 
         etSearchRiwayat.addTextChangedListener(object : TextWatcher {

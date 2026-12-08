@@ -7,6 +7,7 @@ import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 
 data class WeeklyData(
     val weekLabel: String,
@@ -29,24 +30,32 @@ class WeeklyBarChartView @JvmOverloads constructor(
         style = Paint.Style.FILL
         color = ContextCompat.getColor(context, R.color.monetra_green)
     }
+
     private val redPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
         color = ContextCompat.getColor(context, R.color.monetra_red)
     }
+
     private val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 2f
         color = ContextCompat.getColor(context, R.color.monetra_black)
     }
+
     private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 2f
         color = ContextCompat.getColor(context, R.color.monetra_black)
     }
+
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = 28f
         color = ContextCompat.getColor(context, R.color.monetra_black)
         textAlign = Paint.Align.CENTER
+        typeface = ResourcesCompat.getFont(
+            context,
+            R.font.plus_jakarta_sans_regular
+        )
     }
 
     private val rectF = RectF()
@@ -60,6 +69,7 @@ class WeeklyBarChartView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
+
         val w = width.toFloat()
         val h = height.toFloat()
         val bottomY = h - 40f
@@ -67,7 +77,9 @@ class WeeklyBarChartView @JvmOverloads constructor(
         // Baseline
         canvas.drawLine(20f, bottomY, w - 20f, bottomY, linePaint)
 
-        val maxVal = (weeklyList.maxOf { maxOf(it.income, it.expense) }).coerceAtLeast(1L).toFloat()
+        val maxVal = (weeklyList.maxOf { maxOf(it.income, it.expense) })
+            .coerceAtLeast(1L).toFloat()
+
         val chartHeight = bottomY - 60f
         val groupWidth = (w - 40f) / 4f
 
@@ -95,7 +107,12 @@ class WeeklyBarChartView @JvmOverloads constructor(
             canvas.drawRect(rectF, borderPaint)
 
             // Label
-            canvas.drawText(item.weekLabel, groupLeft + (groupWidth / 2f), h - 10f, textPaint)
+            canvas.drawText(
+                item.weekLabel,
+                groupLeft + (groupWidth / 2f),
+                h - 10f,
+                textPaint
+            )
         }
     }
 }

@@ -1,7 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
     app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="app.project.monetra.DashboardFragment"
+        android:label="Dashboard" />
+
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="app.project.monetra.ChatFragment"
+        android:label="Chat" />
+
+    <fragment
+        android:id="@+id/statistikFragment"
+        android:name="app.project.monetra.StatistikFragment"
+        android:label="Statistik" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="app.project.monetra.ProfileFragment"
+        android:label="Profil" />
 
 </navigation>

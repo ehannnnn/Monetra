@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@drawable/bg_brutal_card">
+
+    <FrameLayout
+        android:layout_width="58dp"
+        android:layout_height="58dp"
+        android:background="@drawable/bg_brutal_button_yellow">
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_wallet_monetra"
+            android:tint="@color/monetra_black" />
+
+    </FrameLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:fontFamily="@font/space_grotesk_bold"
+        android:text="Tentang Monetra"
+        android:textColor="@color/monetra_black"
+        android:textSize="20sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/plus_jakarta_sans_regular"
+        android:lineSpacingExtra="4dp"
+        android:text="Monetra adalah aplikasi pencatatan keuangan pribadi yang membantu kamu mengelola pemasukan, pengeluaran, dan saldo dengan lebih mudah."
+        android:textColor="@color/monetra_gray_text"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/space_grotesk_bold"
+        android:text="Fitur utama"
+        android:textColor="@color/monetra_black"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fontFamily="@font/plus_jakarta_sans_regular"
+        android:lineSpacingExtra="4dp"
+        android:text="• Pencatatan transaksi manual, teks, dan suara\n• Pengelolaan pemasukan dan pengeluaran\n• Riwayat dan statistik keuangan\n• Pengelolaan kategori transaksi\n• Bantuan pemahaman transaksi berbasis AI"
+        android:textColor="@color/monetra_gray_text"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/tvAboutVersion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_pill_outline"
+        android:fontFamily="@font/plus_jakarta_sans_bold"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="5dp"
+        android:text="Versi aplikasi"
+        android:textColor="@color/monetra_black"
+        android:textSize="11sp" />
+
+    <TextView
+        android:id="@+id/btnCloseAbout"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_brutal_button_yellow"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="@font/space_grotesk_semibold"
+        android:gravity="center"
+        android:text="Tutup"
+        android:textColor="@color/monetra_black"
+        android:textSize="13sp" />
+
+</LinearLayout>
