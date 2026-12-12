@@ -554,7 +554,7 @@
                     android:background="@drawable/bg_pill_outline"
                     android:fontFamily="@font/plus_jakarta_sans_regular"
                     android:padding="10dp"
-                    android:text="💡 Belum ada catatan pengeluaran untuk dianalisis."
+                    android:text=" Belum ada catatan pengeluaran untuk dianalisis."
                     android:textColor="@color/monetra_black"
                     android:textSize="11sp" />
             </LinearLayout>

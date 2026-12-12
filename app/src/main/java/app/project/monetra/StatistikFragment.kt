@@ -322,7 +322,7 @@ class StatistikFragment : Fragment(R.layout.fragment_statistik) {
             )
 
             tvHighestInsight.text =
-                "💡 Paling banyak keluar untuk $highestCatName. Terus pantau pengeluaranmu!"
+                " Paling banyak keluar untuk $highestCatName. Terus pantau pengeluaranmu!"
 
             for ((idx, entry) in sortedCategories.withIndex()) {
                 val catName = entry.key

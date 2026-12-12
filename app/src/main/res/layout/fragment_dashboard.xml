@@ -144,8 +144,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/bg_pill_outline"
-                        android:backgroundTint="@color/monetra_green"
+                        android:background="@drawable/bg_pill_green"
                         android:fontFamily="@font/space_grotesk_bold"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="2dp"
@@ -179,14 +178,14 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_card_income"
+                        android:background="@drawable/bg_brutal_button_white"
                         android:orientation="vertical"
                         android:padding="12dp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:background="@color/monetra_green"
+                            android:background="@drawable/bg_pill_green_small"
                             android:fontFamily="@font/space_grotesk_semibold"
                             android:paddingHorizontal="6dp"
                             android:paddingVertical="2dp"
@@ -213,14 +212,14 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_card_expense"
+                        android:background="@drawable/bg_brutal_button_white"
                         android:orientation="vertical"
                         android:padding="12dp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:background="@color/monetra_red"
+                            android:background="@drawable/bg_pill_red_small"
                             android:fontFamily="@font/space_grotesk_semibold"
                             android:paddingHorizontal="6dp"
                             android:paddingVertical="2dp"
@@ -358,7 +357,7 @@
                     android:id="@+id/btnSeeAllTransactions"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_pill_outline"
+                    android:background="@drawable/bg_brutal_button_white"
                     android:fontFamily="@font/space_grotesk_semibold"
                     android:paddingHorizontal="12dp"
                     android:paddingVertical="5dp"
