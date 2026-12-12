@@ -63,16 +63,29 @@
                     android:layout_height="1dp"
                     android:layout_weight="1" />
 
-                <ImageView
-                    android:id="@+id/btnNotification"
+                <FrameLayout
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/bg_brutal_button_white"
-                    android:contentDescription="Notifikasi"
-                    android:padding="9dp"
-                    android:src="@drawable/ic_bell_monetra"
-                    app:tint="@color/monetra_black" />
+                    android:layout_marginStart="8dp">
+
+                    <ImageView
+                        android:id="@+id/btnNotification"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_brutal_button_white"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_bell_monetra"
+                        android:tint="@color/monetra_black" />
+
+                    <View
+                        android:id="@+id/notificationDot"
+                        android:layout_width="9dp"
+                        android:layout_height="9dp"
+                        android:layout_gravity="top|end"
+                        android:background="@drawable/bg_notification_dot"
+                        android:visibility="gone" />
+
+                </FrameLayout>
             </LinearLayout>
 
             <LinearLayout

@@ -1,3 +1,4 @@
+
 package app.project.monetra
 
 import android.content.Intent
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import app.project.monetra.data.AccountRepository
 import app.project.monetra.data.CategoryCatalog
 import app.project.monetra.data.FormatUtils
+import app.project.monetra.data.NotificationRepository
 import app.project.monetra.data.TransactionEntity
 import app.project.monetra.data.TransactionRepository
 import java.util.Calendar
@@ -20,6 +22,9 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
 
     private lateinit var repository: TransactionRepository
     private lateinit var accountRepository: AccountRepository
+    private lateinit var notificationRepository: NotificationRepository
+
+    private lateinit var notificationDot: View
 
     private var rootView: View? = null
 
@@ -30,6 +35,9 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
 
         repository = TransactionRepository(requireContext())
         accountRepository = AccountRepository(requireContext())
+        notificationRepository = NotificationRepository(requireContext())
+
+        notificationDot = view.findViewById(R.id.notificationDot)
 
         val rvTransactions =
             view.findViewById<RecyclerView>(R.id.rvRecentTransactions)
@@ -47,11 +55,12 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
         }
 
         view.findViewById<View>(R.id.btnNotification).setOnClickListener {
-            Toast.makeText(
+            NotificationDialog.show(
                 requireContext(),
-                "Belum ada notifikasi baru",
-                Toast.LENGTH_SHORT
-            ).show()
+                notificationRepository
+            ) {
+                updateNotificationDot()
+            }
         }
 
         // Navigasi ke CategoryActivity (sementara)
@@ -63,6 +72,16 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
     override fun onResume() {
         super.onResume()
         loadTransactions()
+        updateNotificationDot()
+    }
+
+    private fun updateNotificationDot() {
+        notificationRepository.loadUnreadCount { count ->
+            if (!isAdded || rootView == null) return@loadUnreadCount
+
+            notificationDot.visibility =
+                if (count > 0) View.VISIBLE else View.GONE
+        }
     }
 
     private fun loadTransactions() {

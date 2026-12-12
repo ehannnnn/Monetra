@@ -1,3 +1,4 @@
+
 package app.project.monetra
 
 import android.content.Intent
@@ -12,6 +13,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import app.project.monetra.data.AccountRepository
+import app.project.monetra.data.NotificationRepository
 import app.project.monetra.data.SessionManager
 import app.project.monetra.data.TransactionRepository
 import app.project.monetra.data.UserEntity
@@ -26,6 +28,9 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
 
     private lateinit var accountRepository: AccountRepository
     private lateinit var session: SessionManager
+    private lateinit var notificationRepository: NotificationRepository
+    private lateinit var notificationDot: View
+
     private var currentUser: UserEntity? = null
 
     private var rootView: View? = null
@@ -37,6 +42,19 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
 
         accountRepository = AccountRepository(requireContext())
         session = SessionManager(requireContext())
+        notificationRepository = NotificationRepository(requireContext())
+
+        notificationDot = view.findViewById(R.id.notificationDot)
+        // Buka dialog notifikasi
+        view.findViewById<View>(R.id.btnNotification).setOnClickListener {
+            NotificationDialog.show(
+                requireContext(),
+                notificationRepository
+            ) {
+                updateNotificationDot()
+            }
+        }
+
         isAiUnderstandingEnabled = session.isAiEnabled
 
         switchAiUnderstanding =
@@ -57,6 +75,16 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
     override fun onResume() {
         super.onResume()
         loadProfile()
+        updateNotificationDot()
+    }
+
+    private fun updateNotificationDot() {
+        notificationRepository.loadUnreadCount { count ->
+            if (!isAdded || rootView == null) return@loadUnreadCount
+
+            notificationDot.visibility =
+                if (count > 0) View.VISIBLE else View.GONE
+        }
     }
 
     private fun loadProfile() {
@@ -104,7 +132,6 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             }
     }
 
-
     private fun showEditNameDialog() {
         val user = currentUser ?: return
         val context = requireContext()
@@ -149,7 +176,6 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             }
         }
     }
-
 
     private fun setupChangePin() {
         rootView?.findViewById<View>(R.id.btnChangePin)
@@ -392,7 +418,6 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         )
     }
 
-
     private fun setupPrivacyPolicy() {
         rootView?.findViewById<View>(R.id.btnPrivacyPolicy)
             ?.setOnClickListener {
@@ -453,7 +478,6 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             android.R.color.transparent
         )
     }
-
 
     private fun setupDeleteAllData() {
         rootView?.findViewById<View>(R.id.btnDeleteAllData)

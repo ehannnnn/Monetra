@@ -11,10 +11,21 @@ import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import app.project.monetra.data.AccountRepository
 import app.project.monetra.data.SessionManager
+import android.animation.ValueAnimator
+import android.view.View
+import android.widget.ProgressBar
+import app.project.monetra.data.NotificationEntity
+import android.view.WindowManager
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var navController: NavController
+    private lateinit var notificationPopup: View
+    private lateinit var tvPopupTitle: TextView
+    private lateinit var tvPopupMessage: TextView
+    private lateinit var popupCountdown: ProgressBar
+
+    private var popupAnimator: ValueAnimator? = null
 
     companion object {
         const val EXTRA_OPEN_CHAT = "extra_open_chat"
@@ -41,11 +52,48 @@ class MainActivity : AppCompatActivity() {
 
                 else -> {
                     setContentView(R.layout.activity_main)
+                    window.setSoftInputMode(
+                        WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
+                    )
+                    notificationPopup = findViewById(R.id.notificationPopup)
+                    tvPopupTitle = findViewById(R.id.tvPopupTitle)
+                    tvPopupMessage = findViewById(R.id.tvPopupMessage)
+                    popupCountdown = findViewById(R.id.popupCountdown)
                     setupNavigation()
                     handleNavigationIntent(intent)
                 }
             }
         }
+    }
+
+    fun showTransactionNotification(notification: NotificationEntity) {
+        popupAnimator?.cancel()
+
+        tvPopupTitle.text = notification.title
+        tvPopupMessage.text = notification.message
+
+        popupCountdown.progress = 100
+        notificationPopup.visibility = View.VISIBLE
+
+        val animator = ValueAnimator.ofInt(100, 0).apply {
+            duration = 5000L
+
+            addUpdateListener {
+                popupCountdown.progress = it.animatedValue as Int
+            }
+
+            addListener(object : android.animation.AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: android.animation.Animator) {
+                    if (popupAnimator === animation) {
+                        notificationPopup.visibility = View.GONE
+                        popupAnimator = null
+                    }
+                }
+            })
+        }
+
+        popupAnimator = animator
+        animator.start()
     }
 
     private fun setupNavigation() {
@@ -151,6 +199,12 @@ class MainActivity : AppCompatActivity() {
                 .setDuration(180)
                 .start()
         }
+    }
+
+    override fun onDestroy() {
+        popupAnimator?.cancel()
+        popupAnimator = null
+        super.onDestroy()
     }
 
 }

@@ -13,7 +13,6 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -23,6 +22,12 @@ import app.project.monetra.ai.TransactionInterpreter
 import app.project.monetra.data.CategoryCatalog
 import app.project.monetra.data.SessionManager
 import app.project.monetra.data.TransactionRepository
+import app.project.monetra.data.NotificationEntity
+import app.project.monetra.data.NotificationRepository
+import app.project.monetra.data.TransactionEntity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.constraintlayout.widget.ConstraintLayout
 
 class ChatFragment : Fragment(R.layout.fragment_chat) {
 
@@ -35,7 +40,11 @@ class ChatFragment : Fragment(R.layout.fragment_chat) {
     private lateinit var tvAiProcessing: TextView
 
     private lateinit var repository: TransactionRepository
+
+    private lateinit var notificationRepository: NotificationRepository
     private lateinit var interpreter: TransactionInterpreter
+
+    private lateinit var notificationDot: View
 
     private val voiceLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -76,6 +85,8 @@ class ChatFragment : Fragment(R.layout.fragment_chat) {
 
         repository = TransactionRepository(requireContext())
 
+        notificationRepository = NotificationRepository(requireContext())
+
         val session = SessionManager(requireContext())
 
         interpreter = TransactionInterpreter(
@@ -88,6 +99,38 @@ class ChatFragment : Fragment(R.layout.fragment_chat) {
 
         bindViews(view)
         bindActions(view)
+
+        val inputDock = view.findViewById<View>(R.id.inputDock)
+        val decorView = requireActivity().window.decorView
+
+        ViewCompat.setOnApplyWindowInsetsListener(decorView) { _, insets ->
+
+            val imeHeight = insets.getInsets(
+                WindowInsetsCompat.Type.ime()
+            ).bottom
+
+            val isKeyboardVisible = insets.isVisible(
+                WindowInsetsCompat.Type.ime()
+            )
+
+            inputDock.translationY = 0f
+
+            if (isKeyboardVisible) {
+                val location = IntArray(2)
+                inputDock.getLocationInWindow(location)
+
+                val inputDockBottom = location[1] + inputDock.height
+                val keyboardTop = decorView.height - imeHeight
+
+                val offset = keyboardTop - inputDockBottom
+
+                inputDock.translationY = offset.toFloat()
+            }
+
+            insets
+        }
+
+        ViewCompat.requestApplyInsets(decorView)
     }
 
     private fun bindViews(view: View) {
@@ -98,6 +141,7 @@ class ChatFragment : Fragment(R.layout.fragment_chat) {
         cardVoiceError = view.findViewById(R.id.cardVoiceError)
         tvVoiceError = view.findViewById(R.id.tvVoiceError)
         tvAiProcessing = view.findViewById(R.id.tvAiProcessing)
+        notificationDot = view.findViewById(R.id.notificationDot)
 
         view.findViewById<TextView>(R.id.tvAiMode).text =
             if (interpreter.isAiConfigured()) {
@@ -146,12 +190,27 @@ class ChatFragment : Fragment(R.layout.fragment_chat) {
         }
 
         view.findViewById<View>(R.id.btnNotification).setOnClickListener {
-            Toast.makeText(
+            NotificationDialog.show(
                 requireContext(),
-                "Belum ada notifikasi baru",
-                Toast.LENGTH_SHORT
-            ).show()
+                notificationRepository
+            ) {
+                updateNotificationDot()
+            }
         }
+    }
+
+    private fun updateNotificationDot() {
+        notificationRepository.loadUnreadCount { count ->
+            if (!isAdded) return@loadUnreadCount
+
+            notificationDot.visibility =
+                if (count > 0) View.VISIBLE else View.GONE
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateNotificationDot()
     }
 
     private fun fillExample(text: String) {
@@ -211,11 +270,28 @@ class ChatFragment : Fragment(R.layout.fragment_chat) {
 
                 etTransaction.setText("")
 
-                Toast.makeText(
-                    requireContext(),
-                    "Transaksi masuk ke catatan",
-                    Toast.LENGTH_SHORT
-                ).show()
+                val title = if (transaction.type == TransactionEntity.TYPE_INCOME) {
+                    "Pemasukan berhasil dicatat"
+                } else {
+                    "Pengeluaran berhasil dicatat"
+                }
+
+                val notification = NotificationEntity(
+                    title = title,
+                    message = "Transaksi ${transaction.category} berhasil disimpan.",
+                    description = transaction.description,
+                    category = transaction.category,
+                    amount = transaction.amount,
+                    type = transaction.type,
+                    dateMillis = transaction.dateMillis
+                )
+
+                notificationRepository.insert(notification) {
+                    if (!isAdded) return@insert
+
+                    (activity as? MainActivity)?.showTransactionNotification(notification)
+                    updateNotificationDot()
+                }
             }
         }.show()
     }
