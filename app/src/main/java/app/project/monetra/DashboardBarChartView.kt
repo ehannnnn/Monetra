@@ -7,6 +7,7 @@ import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 
 data class DailyBarData(
     val dayLabel: String,
@@ -15,7 +16,9 @@ data class DailyBarData(
 )
 
 class DashboardBarChartView @JvmOverloads constructor(
-    context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
 
     private var dataList: List<DailyBarData> = listOf(
@@ -32,24 +35,32 @@ class DashboardBarChartView @JvmOverloads constructor(
         style = Paint.Style.FILL
         color = ContextCompat.getColor(context, R.color.monetra_green)
     }
+
     private val redPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
         color = ContextCompat.getColor(context, R.color.monetra_red)
     }
+
     private val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 2f
         color = ContextCompat.getColor(context, R.color.monetra_black)
     }
+
     private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 2f
         color = ContextCompat.getColor(context, R.color.monetra_black)
     }
+
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = 26f
         color = ContextCompat.getColor(context, R.color.monetra_black)
         textAlign = Paint.Align.CENTER
+        typeface = ResourcesCompat.getFont(
+            context,
+            R.font.plus_jakarta_sans_regular
+        )
     }
 
     private val rectF = RectF()
@@ -63,6 +74,7 @@ class DashboardBarChartView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
+
         val w = width.toFloat()
         val h = height.toFloat()
         val bottomY = h - 35f
@@ -70,7 +82,11 @@ class DashboardBarChartView @JvmOverloads constructor(
         // Baseline
         canvas.drawLine(20f, bottomY, w - 20f, bottomY, linePaint)
 
-        val maxVal = (dataList.maxOf { maxOf(it.income, it.expense) }).coerceAtLeast(1L).toFloat()
+        val maxVal = dataList
+            .maxOf { maxOf(it.income, it.expense) }
+            .coerceAtLeast(1L)
+            .toFloat()
+
         val chartHeight = bottomY - 55f
         val groupWidth = (w - 40f) / 7f
 
@@ -86,19 +102,38 @@ class DashboardBarChartView @JvmOverloads constructor(
             // Income bar (Green)
             val incLeft = groupLeft + spacing
             val incTop = bottomY - incHeight
-            rectF.set(incLeft, incTop, incLeft + barWidth, bottomY)
+
+            rectF.set(
+                incLeft,
+                incTop,
+                incLeft + barWidth,
+                bottomY
+            )
+
             canvas.drawRect(rectF, greenPaint)
             canvas.drawRect(rectF, borderPaint)
 
             // Expense bar (Red)
             val expLeft = incLeft + barWidth + 2f
             val expTop = bottomY - expHeight
-            rectF.set(expLeft, expTop, expLeft + barWidth, bottomY)
+
+            rectF.set(
+                expLeft,
+                expTop,
+                expLeft + barWidth,
+                bottomY
+            )
+
             canvas.drawRect(rectF, redPaint)
             canvas.drawRect(rectF, borderPaint)
 
             // Label
-            canvas.drawText(item.dayLabel, groupLeft + (groupWidth / 2f), h - 8f, textPaint)
+            canvas.drawText(
+                item.dayLabel,
+                groupLeft + (groupWidth / 2f),
+                h - 8f,
+                textPaint
+            )
         }
     }
 }

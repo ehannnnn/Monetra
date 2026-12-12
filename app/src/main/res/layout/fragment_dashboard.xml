@@ -32,13 +32,14 @@
             <ImageView
                 android:layout_width="16dp"
                 android:layout_height="16dp"
-                android:src="@android:drawable/ic_menu_today"
+                android:src="@drawable/ic_wallet_monetra"
                 app:tint="@color/monetra_black" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
+                android:fontFamily="@font/space_grotesk_bold"
                 android:text="Beranda"
                 android:textColor="@color/monetra_black"
                 android:textSize="13sp"
@@ -53,24 +54,14 @@
         <!-- Ikon Notifikasi -->
         <ImageView
             android:id="@+id/btnNotification"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:layout_marginEnd="8dp"
-            android:padding="7dp"
-            android:src="@android:drawable/ic_popup_reminder"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_brutal_button_white"
+            android:contentDescription="Notifikasi"
+            android:padding="9dp"
+            android:src="@drawable/ic_bell_monetra"
             app:tint="@color/monetra_black" />
-
-        <!-- Avatar Profil -->
-        <TextView
-            android:id="@+id/btnProfileAvatar"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:background="@drawable/bg_pill_outline"
-            android:backgroundTint="#854D0E"
-            android:gravity="center"
-            android:text="R"
-            android:textColor="@color/monetra_white"
-            android:textStyle="bold" />
     </LinearLayout>
 
     <!-- Konten Utama Scrollable -->
@@ -79,7 +70,7 @@
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:paddingBottom="96dp"
-        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/topBar">
 
         <LinearLayout
@@ -106,6 +97,7 @@
                         android:id="@+id/tvGreeting"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/space_grotesk_semibold"
                         android:text="Halo, Rina 👋"
                         android:textColor="@color/monetra_black"
                         android:textSize="22sp"
@@ -115,11 +107,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
+                        android:fontFamily="@font/plus_jakarta_sans_regular"
                         android:text="Pantau terus aliran dana santaimu"
                         android:textColor="@color/monetra_gray_text"
                         android:textSize="12sp" />
                 </LinearLayout>
-
 
             </LinearLayout>
 
@@ -142,6 +134,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:fontFamily="@font/space_grotesk_semibold"
                         android:letterSpacing="0.05"
                         android:text="SALDO KAMU"
                         android:textColor="@color/monetra_gray_text"
@@ -151,8 +144,8 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/bg_pill_outline"
-                        android:backgroundTint="@color/monetra_green"
+                        android:background="@drawable/bg_pill_green"
+                        android:fontFamily="@font/space_grotesk_bold"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="2dp"
                         android:text="Aktif"
@@ -166,6 +159,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
+                    android:fontFamily="@font/space_grotesk_bold"
                     android:text="Rp1.245.000"
                     android:textColor="@color/monetra_black"
                     android:textSize="28sp"
@@ -184,14 +178,15 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_card_income"
+                        android:background="@drawable/bg_brutal_button_white"
                         android:orientation="vertical"
                         android:padding="12dp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:background="@color/monetra_green"
+                            android:background="@drawable/bg_pill_green_small"
+                            android:fontFamily="@font/space_grotesk_semibold"
                             android:paddingHorizontal="6dp"
                             android:paddingVertical="2dp"
                             android:text="Pemasukan"
@@ -204,6 +199,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
+                            android:fontFamily="@font/space_grotesk_bold"
                             android:text="Rp2.500.000"
                             android:textColor="#15803D"
                             android:textSize="14sp"
@@ -216,14 +212,15 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_card_expense"
+                        android:background="@drawable/bg_brutal_button_white"
                         android:orientation="vertical"
                         android:padding="12dp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:background="@color/monetra_red"
+                            android:background="@drawable/bg_pill_red_small"
+                            android:fontFamily="@font/space_grotesk_semibold"
                             android:paddingHorizontal="6dp"
                             android:paddingVertical="2dp"
                             android:text="Pengeluaran"
@@ -236,6 +233,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
+                            android:fontFamily="@font/space_grotesk_bold"
                             android:text="Rp1.255.000"
                             android:textColor="#B91C1C"
                             android:textSize="14sp"
@@ -263,6 +261,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:fontFamily="@font/space_grotesk_semibold"
                         android:text="● Ringkasan"
                         android:textColor="@color/monetra_black"
                         android:textSize="15sp"
@@ -293,6 +292,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:layout_marginEnd="16dp"
+                        android:fontFamily="@font/plus_jakarta_sans_regular"
                         android:text="Pemasukan"
                         android:textColor="@color/monetra_gray_text"
                         android:textSize="11sp" />
@@ -306,13 +306,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
+                        android:fontFamily="@font/plus_jakarta_sans_regular"
                         android:text="Pengeluaran"
                         android:textColor="@color/monetra_gray_text"
                         android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Tombol Tambah Kategori  -->
+            <!-- Tombol Tambah Kategori -->
             <LinearLayout
                 android:id="@+id/btnAddCategoryHome"
                 android:layout_width="match_parent"
@@ -327,6 +328,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/space_grotesk_bold"
                     android:text="+ TAMBAH KATEGORI"
                     android:textColor="@color/monetra_black"
                     android:textSize="13sp"
@@ -345,6 +347,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:fontFamily="@font/space_grotesk_semibold"
                     android:text="Transaksi terbaru"
                     android:textColor="@color/monetra_black"
                     android:textSize="16sp"
@@ -354,7 +357,8 @@
                     android:id="@+id/btnSeeAllTransactions"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_pill_outline"
+                    android:background="@drawable/bg_brutal_button_white"
+                    android:fontFamily="@font/space_grotesk_semibold"
                     android:paddingHorizontal="12dp"
                     android:paddingVertical="5dp"
                     android:text="Lihat semua →"
@@ -402,129 +406,17 @@
         android:orientation="horizontal"
         android:paddingHorizontal="16dp"
         android:paddingVertical="10dp"
-        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/space_grotesk_bold"
             android:text="+ CATAT"
             android:textColor="@color/monetra_black"
             android:textSize="13sp"
             android:textStyle="bold" />
-    </LinearLayout>
-
-    <!-- Bottom Navigation Bar -->
-    <LinearLayout
-        android:id="@+id/bottomNav"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:background="@color/monetra_white"
-        android:elevation="8dp"
-        android:orientation="horizontal"
-        app:layout_constraintBottom_toBottomOf="parent">
-
-        <!-- Tab 1: Beranda (Active) -->
-        <LinearLayout
-            android:id="@+id/navBeranda"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@drawable/bg_nav_active"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Beranda"
-                android:src="@drawable/ic_home_monetra"
-                app:tint="@color/monetra_black" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Beranda"
-                android:textColor="@color/monetra_black"
-                android:textSize="10sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- Tab 2: Chat -->
-        <LinearLayout
-            android:id="@+id/navChat"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Chat"
-                android:src="@drawable/ic_chat_monetra"
-                app:tint="@color/monetra_gray_text" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Chat"
-                android:textColor="@color/monetra_gray_text"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-        <!-- Tab 3: Statistik -->
-        <LinearLayout
-            android:id="@+id/navStatistik"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Statistik"
-                android:src="@drawable/ic_chart_monetra"
-                app:tint="@color/monetra_gray_text" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Statistik"
-                android:textColor="@color/monetra_gray_text"
-                android:textSize="10sp" />
-        </LinearLayout>
-
-        <!-- Tab 4: Profil -->
-        <LinearLayout
-            android:id="@+id/navProfil"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Profil"
-                android:src="@drawable/ic_user_outline"
-                app:tint="@color/monetra_gray_text" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Profil"
-                android:textColor="@color/monetra_gray_text"
-                android:textSize="10sp" />
-        </LinearLayout>
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
