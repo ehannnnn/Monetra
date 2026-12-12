@@ -27,13 +27,12 @@
             android:background="@drawable/bg_brutal_button_yellow"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="6dp">
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp">
 
             <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:contentDescription="Wallet"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
                 android:src="@drawable/ic_wallet_monetra"
                 app:tint="@color/monetra_black" />
 
@@ -42,9 +41,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:fontFamily="@font/space_grotesk_bold"
-                android:text="Beranda"
+                android:text="Monetra"
                 android:textColor="@color/monetra_black"
-                android:textSize="12sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -53,16 +52,29 @@
             android:layout_height="0dp"
             android:layout_weight="1" />
 
-        <ImageView
-            android:id="@+id/btnNotification"
+        <FrameLayout
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_brutal_button_white"
-            android:contentDescription="Notifikasi"
-            android:padding="9dp"
-            android:src="@drawable/ic_bell_monetra"
-            app:tint="@color/monetra_black" />
+            android:layout_marginStart="8dp">
+
+            <ImageView
+                android:id="@+id/btnNotification"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_brutal_button_white"
+                android:padding="9dp"
+                android:src="@drawable/ic_bell_monetra"
+                android:tint="@color/monetra_black" />
+
+            <View
+                android:id="@+id/notificationDot"
+                android:layout_width="9dp"
+                android:layout_height="9dp"
+                android:layout_gravity="top|end"
+                android:background="@drawable/bg_notification_dot"
+                android:visibility="gone" />
+
+        </FrameLayout>
     </LinearLayout>
 
     <ScrollView

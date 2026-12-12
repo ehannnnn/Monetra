@@ -19,44 +19,62 @@
         android:paddingBottom="12dp"
         app:layout_constraintTop_toTopOf="parent">
 
-        <FrameLayout
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:background="@drawable/bg_brutal_button_yellow">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_wallet_monetra"
-                app:tint="@color/monetra_black" />
-        </FrameLayout>
-
-        <TextView
+        <!-- Badge Beranda -->
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:fontFamily="@font/space_grotesk_bold"
-            android:text="Profil Monetra"
-            android:textColor="@color/monetra_black"
-            android:textSize="18sp" />
+            android:background="@drawable/bg_brutal_button_yellow"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_wallet_monetra"
+                app:tint="@color/monetra_black" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:fontFamily="@font/space_grotesk_bold"
+                android:text="Monetra"
+                android:textColor="@color/monetra_black"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <View
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_weight="1" />
 
-        <ImageView
-            android:id="@+id/btnNotification"
+        <!-- Ikon Notifikasi -->
+        <FrameLayout
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_brutal_button_white"
-            android:contentDescription="Notifikasi"
-            android:padding="9dp"
-            android:src="@drawable/ic_bell_monetra"
-            app:tint="@color/monetra_black" />
+            android:layout_marginStart="8dp">
 
+            <ImageView
+                android:id="@+id/btnNotification"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_brutal_button_white"
+                android:padding="9dp"
+                android:src="@drawable/ic_bell_monetra"
+                android:tint="@color/monetra_black" />
+
+            <View
+                android:id="@+id/notificationDot"
+                android:layout_width="9dp"
+                android:layout_height="9dp"
+                android:layout_gravity="top|end"
+                android:background="@drawable/bg_notification_dot"
+                android:visibility="gone" />
+
+        </FrameLayout>
     </LinearLayout>
 
     <!-- Main Scroll Content -->

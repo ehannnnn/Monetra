@@ -77,8 +77,13 @@ class AccountRepository(context: Context) {
     fun deleteAllData(onDone: () -> Unit) {
         executor.execute {
             dao.deleteAll()
-            MonetraDatabase.get(appContext).transactionDao().deleteAll()
+
+            val database = MonetraDatabase.get(appContext)
+            database.transactionDao().deleteAll()
+            database.notificationDao().deleteAll()
+
             SessionManager(appContext).clear()
+
             mainHandler.post { onDone() }
         }
     }

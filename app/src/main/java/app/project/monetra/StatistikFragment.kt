@@ -1,3 +1,4 @@
+
 package app.project.monetra
 
 import android.content.Intent
@@ -11,6 +12,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import app.project.monetra.data.CategoryCatalog
 import app.project.monetra.data.FormatUtils
+import app.project.monetra.data.NotificationRepository
 import app.project.monetra.data.TransactionEntity
 import app.project.monetra.data.TransactionRepository
 import java.util.Calendar
@@ -21,6 +23,8 @@ import java.util.Locale
 class StatistikFragment : Fragment(R.layout.fragment_statistik) {
 
     private lateinit var repository: TransactionRepository
+    private lateinit var notificationRepository: NotificationRepository
+    private lateinit var notificationDot: View
 
     private lateinit var tvStatIncome: TextView
     private lateinit var tvStatExpense: TextView
@@ -53,8 +57,21 @@ class StatistikFragment : Fragment(R.layout.fragment_statistik) {
 
         rootView = view
         repository = TransactionRepository(requireContext())
+        notificationRepository = NotificationRepository(requireContext())
 
         bindViews(view)
+        notificationDot = view.findViewById(R.id.notificationDot)
+
+// Buka dialog notifikasi
+        view.findViewById<View>(R.id.btnNotification).setOnClickListener {
+            NotificationDialog.show(
+                requireContext(),
+                notificationRepository
+            ) {
+                updateNotificationDot()
+            }
+        }
+
         setupTabs()
 
         view.findViewById<View>(R.id.btnOpenRiwayatFromStat)
@@ -165,6 +182,16 @@ class StatistikFragment : Fragment(R.layout.fragment_statistik) {
     override fun onResume() {
         super.onResume()
         loadTransactions()
+        updateNotificationDot()
+    }
+
+    private fun updateNotificationDot() {
+        notificationRepository.loadUnreadCount { count ->
+            if (!isAdded || rootView == null) return@loadUnreadCount
+
+            notificationDot.visibility =
+                if (count > 0) View.VISIBLE else View.GONE
+        }
     }
 
     private fun loadTransactions() {

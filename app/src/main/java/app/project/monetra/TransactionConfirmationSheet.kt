@@ -168,7 +168,7 @@ class TransactionConfirmationSheet(
 
     private fun updateTypeButtons() {
         if (selectedType == TransactionEntity.TYPE_INCOME) {
-            btnIncome.setBackgroundResource(R.drawable.bg_card_income)
+            btnIncome.setBackgroundResource(R.drawable.bg_brutal_button_green)
             btnIncome.setTextColor(ContextCompat.getColor(context, R.color.monetra_black))
             btnExpense.setBackgroundResource(R.drawable.bg_brutal_button_white)
             btnExpense.setTextColor(ContextCompat.getColor(context, R.color.monetra_black))
