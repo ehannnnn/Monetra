@@ -348,7 +348,7 @@ class StatistikFragment : Fragment(R.layout.fragment_statistik) {
             highestIconBox?.backgroundTintList = null
             highestIconBox?.setBackgroundResource(R.drawable.bg_icon_soft_purple)
             highestIvIcon.setImageResource(
-                CategoryCatalog.iconFor(highestCatName)
+                CategoryCatalog.iconFor(requireContext(), highestCatName)
             )
             highestIvIcon.imageTintList = null
 

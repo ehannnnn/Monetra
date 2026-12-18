@@ -136,7 +136,7 @@ class RiwayatActivity : AppCompatActivity() {
                 amountTv.setTextColor(ContextCompat.getColor(this, if (isIncome) R.color.monetra_green else R.color.monetra_red))
                 iconContainer.backgroundTintList = null
                 iconContainer.setBackgroundResource(if (isIncome) R.drawable.bg_icon_soft_green else R.drawable.bg_icon_soft_purple)
-                iconView.setImageResource(CategoryCatalog.iconFor(tx.category))
+                iconView.setImageResource(CategoryCatalog.iconFor(this, tx.category))
                 iconView.imageTintList = null
 
                 txView.setOnClickListener {

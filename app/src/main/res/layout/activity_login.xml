@@ -54,10 +54,12 @@
                 android:paddingVertical="6dp">
 
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginEnd="6dp"
                     android:background="@drawable/bg_brutal_button_yellow"
-                    android:padding="4dp"
+                    android:padding="5dp"
                     android:src="@drawable/ic_wallet_monetra"
                     app:tint="@color/monetra_black" />
 

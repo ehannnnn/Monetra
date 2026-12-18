@@ -364,7 +364,16 @@ class CategoryActivity : AppCompatActivity() {
                 cat.txCount = transactions.size
                 updateList()
                 rvTx.adapter = CategoryTransactionAdapter(
-                    transactions.map { it.toCategoryTransaction() }
+                    transactions.map { tx ->
+                        CategoryTransaction(
+                            id = tx.id,
+                            title = tx.description,
+                            meta = "${tx.category} • ${FormatUtils.relativeDate(tx.dateMillis)}",
+                            amount = FormatUtils.signedRupiah(tx.amount, tx.type == TransactionEntity.TYPE_INCOME),
+                            isIncome = tx.type == TransactionEntity.TYPE_INCOME,
+                            iconRes = cat.iconRes
+                        )
+                    }
                 ) { tx ->
                     showDeleteTransactionDialog(tx) { refreshDetail() }
                 }

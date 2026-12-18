@@ -142,13 +142,11 @@
         android:layout_marginHorizontal="18dp"
         android:layout_marginBottom="16dp"
         android:background="@drawable/bg_brutal_button_yellow"
-        android:drawablePadding="8dp"
         android:gravity="center"
         android:text="+ TAMBAH KATEGORI"
         android:textColor="@color/monetra_black"
         android:textSize="13sp"
         android:textStyle="bold"
-        app:drawableStartCompat="@drawable/ic_category_monetra"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

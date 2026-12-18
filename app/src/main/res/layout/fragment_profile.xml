@@ -289,9 +289,11 @@
                         android:padding="8dp">
 
                         <ImageView
-                            android:layout_width="27dp"
-                            android:layout_height="27dp"
-                            android:padding="4dp"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_marginStart="4dp"
+                            android:layout_marginEnd="4dp"
+                            android:padding="5dp"
                             android:background="@drawable/bg_brutal_button_yellow"
                             android:src="@drawable/ic_id_card"
                             app:tint="@color/monetra_black" />
@@ -335,9 +337,11 @@
                         android:padding="8dp">
 
                         <ImageView
-                            android:layout_width="27dp"
-                            android:layout_height="27dp"
-                            android:padding="4dp"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_marginStart="4dp"
+                            android:layout_marginEnd="4dp"
+                            android:padding="5dp"
                             android:background="@drawable/bg_brutal_button_yellow"
                             android:src="@drawable/ic_wallet_monetra"
                             app:tint="@color/monetra_black" />
@@ -464,6 +468,7 @@
                     <ImageView
                         android:layout_width="34dp"
                         android:layout_height="34dp"
+                        android:layout_gravity="center_vertical"
                         android:background="@drawable/bg_brutal_button_white"
                         android:padding="9dp"
                         android:src="@drawable/ic_arrow_right"
@@ -531,6 +536,7 @@
                     <ImageView
                         android:layout_width="34dp"
                         android:layout_height="34dp"
+                        android:layout_gravity="center_vertical"
                         android:background="@drawable/bg_brutal_button_white"
                         android:padding="9dp"
                         android:src="@drawable/ic_arrow_right"
@@ -598,6 +604,7 @@
                     <ImageView
                         android:layout_width="34dp"
                         android:layout_height="34dp"
+                        android:layout_gravity="center_vertical"
                         android:background="@drawable/bg_brutal_button_white"
                         android:padding="9dp"
                         android:src="@drawable/ic_arrow_right"
@@ -822,6 +829,7 @@
                     <ImageView
                         android:layout_width="34dp"
                         android:layout_height="34dp"
+                        android:layout_gravity="center_vertical"
                         android:background="@drawable/bg_brutal_button_white"
                         android:padding="8dp"
                         android:src="@drawable/ic_arrow_right"
@@ -902,9 +910,10 @@
                     <ImageView
                         android:layout_width="34dp"
                         android:layout_height="34dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="@drawable/bg_brutal_button_white"
                         android:padding="6dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:background="@drawable/bg_brutal_button_white"
                         app:tint="@color/monetra_black" />
 
                 </LinearLayout>

@@ -19,13 +19,13 @@ object RuleBasedParser {
 
     private val incomeWords = listOf(
         "gaji", "uang saku", "pemasukan", "dapat", "terima", "bonus", "freelance",
-        "jual", "cashback", "refund", "masuk", "dividen", "bunga", "honor"
+        "jual", "cashback", "refund", "masuk", "dividen", "bunga", "honor", "hibah", "hadiah"
     )
 
     private val expenseWords = listOf(
         "beli", "bayar", "makan", "minum", "bensin", "parkir", "belanja", "tagihan",
         "pengeluaran", "keluar", "jajan", "kopi", "nasi", "ongkos", "tarif", "sewa",
-        "cicilan", "listrik", "air", "kuota", "pulsa", "transport", "ojek"
+        "cicilan", "listrik", "air", "kuota", "pulsa", "transport", "ojek", "kontrakan"
     )
 
     private val categoryKeywords = linkedMapOf(
@@ -44,6 +44,15 @@ object RuleBasedParser {
         "Tagihan" to listOf(
             "tagihan", "listrik", "air", "internet", "kuota", "pulsa", "kos", "sewa",
             "cicilan", "iuran", "langganan"
+        ),
+        "Kesehatan" to listOf(
+            "dokter", "rumah sakit", "obat", "klinik", "apotek", "vitamin", "kesehatan"
+        ),
+        "Kontrakan" to listOf(
+            "kontrakan", "rumah", "kosan", "kost", "sewa rumah", "penjualan rumah", "kontrak"
+        ),
+        "Hadiah" to listOf(
+            "hadiah", "hibah", "gift", "sumbangan", "thr", "angpao"
         ),
         "Hiburan" to listOf(
             "nonton", "film", "game", "netflix", "spotify", "hiburan", "liburan",
@@ -137,16 +146,15 @@ object RuleBasedParser {
     }
 
     private fun detectCategory(lower: String, type: String): String {
+        for ((category, keywords) in categoryKeywords) {
+            if (keywords.any { lower.contains(it) }) return category
+        }
         if (type == TransactionEntity.TYPE_INCOME) {
             return when {
                 lower.contains("gaji") -> "Gaji Bulanan"
                 lower.contains("freelance") || lower.contains("honor") -> "Freelance"
                 else -> "Lainnya"
             }
-        }
-
-        for ((category, keywords) in categoryKeywords) {
-            if (keywords.any { lower.contains(it) }) return category
         }
         return "Lainnya"
     }
