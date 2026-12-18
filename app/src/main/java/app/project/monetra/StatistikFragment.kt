@@ -344,9 +344,13 @@ class StatistikFragment : Fragment(R.layout.fragment_statistik) {
             tvHighestCatSubAmount.text =
                 "dari ${FormatUtils.rupiah(expense)}"
 
+            val highestIconBox = view?.findViewById<View>(R.id.highestIconBox)
+            highestIconBox?.backgroundTintList = null
+            highestIconBox?.setBackgroundResource(R.drawable.bg_icon_soft_purple)
             highestIvIcon.setImageResource(
-                CategoryCatalog.iconFor(highestCatName)
+                CategoryCatalog.iconFor(requireContext(), highestCatName)
             )
+            highestIvIcon.imageTintList = null
 
             tvHighestInsight.text =
                 " Paling banyak keluar untuk $highestCatName. Terus pantau pengeluaranmu!"

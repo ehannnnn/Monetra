@@ -39,10 +39,11 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/btnProfileAvatarCat"
             android:layout_width="36dp"
             android:layout_height="36dp"
             android:background="@drawable/bg_pill_outline"
-            android:backgroundTint="#854D0E"
+            android:backgroundTint="#78350F"
             android:gravity="center"
             android:text="R"
             android:textColor="@color/monetra_white"

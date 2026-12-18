@@ -1,6 +1,5 @@
 package app.project.monetra
 
-import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -51,16 +50,13 @@ class TransactionAdapter(private val items: List<TransactionItem>) :
             ContextCompat.getColor(context, amountColor)
         )
 
-        holder.iconContainer.backgroundTintList =
-            ColorStateList.valueOf(
-                ContextCompat.getColor(context, item.iconBgColorRes)
-            )
+        holder.iconContainer.backgroundTintList = null
+        holder.iconContainer.setBackgroundResource(
+            if (item.isIncome) R.drawable.bg_icon_soft_green else R.drawable.bg_icon_soft_purple
+        )
 
         holder.ivCategoryIcon.setImageResource(item.iconRes)
-        holder.ivCategoryIcon.imageTintList =
-            ColorStateList.valueOf(
-                ContextCompat.getColor(context, R.color.monetra_white)
-            )
+        holder.ivCategoryIcon.imageTintList = null
     }
 
     override fun getItemCount() = items.size

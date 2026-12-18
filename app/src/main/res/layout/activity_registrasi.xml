@@ -7,18 +7,6 @@
     android:background="#FDFBF7"
     android:padding="20dp">
 
-    <!-- ================= TOP HEADER BAR ================= -->
-    <ImageButton
-        android:id="@+id/btnSettings"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="@drawable/bg_brutal_button_white"
-        android:contentDescription="Settings"
-        android:src="@drawable/ic_settings"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/monetra_black" />
-
     <TextView
         android:id="@+id/tvHeaderTitle"
         android:layout_width="wrap_content"
@@ -27,34 +15,9 @@
         android:textColor="@color/monetra_black"
         android:textSize="20sp"
         android:fontFamily="@font/space_grotesk_semibold"
-        app:layout_constraintBottom_toBottomOf="@id/btnSettings"
-        app:layout_constraintEnd_toStartOf="@id/btnSearch"
-        app:layout_constraintStart_toEndOf="@id/btnSettings"
-        app:layout_constraintTop_toTopOf="@id/btnSettings" />
-
-
-    <ImageButton
-        android:id="@+id/btnSearch"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginEnd="8dp"
-        android:background="@drawable/bg_brutal_button_white"
-        android:contentDescription="Search"
-        android:src="@drawable/ic_search"
-        app:layout_constraintEnd_toStartOf="@id/btnProfile"
-        app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/monetra_black" />
-
-    <ImageButton
-        android:id="@+id/btnProfile"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="@drawable/bg_brutal_button_brown"
-        android:contentDescription="Profile"
-        android:src="@drawable/ic_user_outline"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/monetra_white" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- ================= BRANDING LOGO & BADGE VERSION ================= -->
     <LinearLayout
@@ -65,7 +28,7 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnSettings">
+        app:layout_constraintTop_toBottomOf="@id/tvHeaderTitle">
 
         <ImageView
             android:layout_width="36dp"

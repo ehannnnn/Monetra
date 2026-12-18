@@ -154,14 +154,13 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_marginEnd="8dp"
-                    android:background="@drawable/bg_icon_box">
+                    android:background="@drawable/bg_icon_soft_purple">
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
                         android:layout_gravity="center"
                         android:contentDescription="Icon"
-                        android:src="@drawable/ic_cat_sparkle"
-                        app:tint="@color/monetra_black" />
+                        android:src="@drawable/ic_mod_food" />
                 </FrameLayout>
 
                 <FrameLayout
@@ -169,14 +168,13 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_marginEnd="8dp"
-                    android:background="@drawable/bg_icon_box">
+                    android:background="@drawable/bg_icon_soft_purple">
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
                         android:layout_gravity="center"
                         android:contentDescription="Icon"
-                        android:src="@drawable/ic_cat_food"
-                        app:tint="@color/monetra_black" />
+                        android:src="@drawable/ic_mod_transport" />
                 </FrameLayout>
 
                 <FrameLayout
@@ -184,14 +182,13 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_marginEnd="8dp"
-                    android:background="@drawable/bg_icon_box">
+                    android:background="@drawable/bg_icon_soft_purple">
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
                         android:layout_gravity="center"
                         android:contentDescription="Icon"
-                        android:src="@drawable/ic_cat_bag"
-                        app:tint="@color/monetra_black" />
+                        android:src="@drawable/ic_mod_shopping" />
                 </FrameLayout>
 
                 <FrameLayout
@@ -199,14 +196,13 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_marginEnd="8dp"
-                    android:background="@drawable/bg_icon_box">
+                    android:background="@drawable/bg_icon_soft_purple">
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
                         android:layout_gravity="center"
                         android:contentDescription="Icon"
-                        android:src="@drawable/ic_cat_fuel"
-                        app:tint="@color/monetra_black" />
+                        android:src="@drawable/ic_mod_bills" />
                 </FrameLayout>
 
                 <FrameLayout
@@ -214,28 +210,26 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_marginEnd="8dp"
-                    android:background="@drawable/bg_icon_box">
+                    android:background="@drawable/bg_icon_soft_purple">
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
                         android:layout_gravity="center"
                         android:contentDescription="Icon"
-                        android:src="@drawable/ic_cat_bill"
-                        app:tint="@color/monetra_black" />
+                        android:src="@drawable/ic_mod_health" />
                 </FrameLayout>
 
                 <FrameLayout
                     android:id="@+id/iconOpt6"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_icon_box">
+                    android:background="@drawable/bg_icon_soft_purple">
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
                         android:layout_gravity="center"
                         android:contentDescription="Icon"
-                        android:src="@drawable/ic_cat_gamepad"
-                        app:tint="@color/monetra_black" />
+                        android:src="@drawable/ic_mod_more_purple" />
                 </FrameLayout>
             </LinearLayout>
         </HorizontalScrollView>

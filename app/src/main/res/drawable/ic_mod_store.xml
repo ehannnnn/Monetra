@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Shadow -->
+    <path
+        android:fillColor="#18181B"
+        android:pathData="M9,14H25.5V24.5H9Z" />
+    <!-- Body toko -->
+    <path
+        android:fillColor="#D1FAE5"
+        android:strokeColor="#18181B"
+        android:strokeWidth="1.6"
+        android:pathData="M8,13.5H24V23.5H8Z" />
+    <!-- Atap kanopi -->
+    <path
+        android:fillColor="#10B981"
+        android:strokeColor="#18181B"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round"
+        android:pathData="M6.5,13.5L9.5,8.5H22.5L25.5,13.5Z" />
+    <!-- Pintu & etalase -->
+    <path
+        android:fillColor="#059669"
+        android:strokeColor="#18181B"
+        android:strokeWidth="1.4"
+        android:pathData="M10.5,17.5H14.5V23.5H10.5Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#18181B"
+        android:strokeWidth="1.4"
+        android:pathData="M17,17.2H21.8V21H17Z" />
+</vector>

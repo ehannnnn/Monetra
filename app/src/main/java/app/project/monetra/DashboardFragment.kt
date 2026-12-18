@@ -151,7 +151,7 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
                 ),
                 isIncome = isIncome,
                 iconBgColorRes = CategoryCatalog.colorFor(transaction.category),
-                iconRes = CategoryCatalog.iconFor(transaction.category)
+                iconRes = CategoryCatalog.iconFor(requireContext(), transaction.category)
             )
         }
 

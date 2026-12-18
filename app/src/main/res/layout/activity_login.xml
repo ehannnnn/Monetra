@@ -28,44 +28,15 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <ImageButton
-                    android:id="@+id/btnSettings"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="@drawable/bg_brutal_button_white"
-                    android:contentDescription="Settings"
-                    android:src="@drawable/ic_settings"
-                    app:tint="@color/monetra_black" />
-
                 <TextView
                     android:id="@+id/tvHeaderTitle"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:gravity="center"
                     android:text="Login"
                     android:textColor="@color/monetra_black"
                     android:textSize="18sp"
                     android:fontFamily="@font/space_grotesk_semibold" />
-
-                <ImageButton
-                    android:id="@+id/btnSearch"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/bg_brutal_button_white"
-                    android:contentDescription="Search"
-                    android:src="@drawable/ic_search"
-                    app:tint="@color/monetra_black" />
-
-                <ImageButton
-                    android:id="@+id/btnProfile"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="@drawable/bg_brutal_button_brown"
-                    android:contentDescription="Profile"
-                    android:src="@drawable/ic_user_outline"
-                    app:tint="@color/monetra_white" />
 
             </LinearLayout>
 
@@ -83,10 +54,12 @@
                 android:paddingVertical="6dp">
 
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginEnd="6dp"
                     android:background="@drawable/bg_brutal_button_yellow"
-                    android:padding="4dp"
+                    android:padding="5dp"
                     android:src="@drawable/ic_wallet_monetra"
                     app:tint="@color/monetra_black" />
 
