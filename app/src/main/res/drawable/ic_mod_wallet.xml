@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Shadow -->
+    <path
+        android:fillColor="#18181B"
+        android:pathData="M8.5,11.5H25.5V24.5H8.5Z" />
+    <!-- Uang menyembul -->
+    <path
+        android:fillColor="#A7F3D0"
+        android:strokeColor="#18181B"
+        android:strokeWidth="1.5"
+        android:pathData="M11.5,8.5H22.5V12.5H11.5Z" />
+    <!-- Body dompet -->
+    <path
+        android:fillColor="#10B981"
+        android:strokeColor="#18181B"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round"
+        android:pathData="M7.5,11.5H24V23.2H7.5Z" />
+    <!-- Flap & kancing -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#18181B"
+        android:strokeWidth="1.4"
+        android:pathData="M18.5,15.5H24.8V19.6H18.5Z" />
+    <path
+        android:fillColor="#10B981"
+        android:strokeColor="#18181B"
+        android:strokeWidth="1.2"
+        android:pathData="M21.2,17.5A1.2,1.2 0 1,0 23.6,17.5A1.2,1.2 0 1,0 21.2,17.5Z" />
+</vector>

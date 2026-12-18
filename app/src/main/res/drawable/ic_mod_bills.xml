@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Shadow -->
+    <path
+        android:fillColor="#18181B"
+        android:pathData="M10.5,8.5H24.5V25.5L21.8,23.8L19.2,25.5L16.5,23.8L13.8,25.5L10.5,23.8V8.5Z" />
+    <!-- Lembar belakang -->
+    <path
+        android:fillColor="#C4B5FD"
+        android:strokeColor="#18181B"
+        android:strokeWidth="1.5"
+        android:pathData="M8.5,8.5H12.5V22.5L8.5,20.5V8.5Z" />
+    <!-- Lembar depan -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#18181B"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round"
+        android:pathData="M11.5,6.5H23.5V23.8L20.5,22.2L17.5,23.8L14.5,22.2L11.5,23.8V6.5Z" />
+    <!-- Header ungu -->
+    <path
+        android:fillColor="#7C3AED"
+        android:strokeColor="#18181B"
+        android:strokeWidth="1.2"
+        android:pathData="M11.5,6.5H23.5V11.2H11.5Z" />
+    <!-- Garis teks -->
+    <path
+        android:fillColor="#18181B"
+        android:pathData="M14,14H21V15.6H14ZM14,17.2H19V18.8H14Z" />
+</vector>

@@ -491,17 +491,15 @@
                         android:id="@+id/highestIconBox"
                         android:layout_width="38dp"
                         android:layout_height="38dp"
-                        android:background="@drawable/bg_icon_box"
-                        android:backgroundTint="@color/monetra_white">
+                        android:background="@drawable/bg_icon_soft_purple">
 
                         <ImageView
                             android:id="@+id/highestIvIcon"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
                             android:layout_gravity="center"
                             android:contentDescription="Icon"
-                            android:src="@drawable/ic_cat_food"
-                            app:tint="@color/monetra_black" />
+                            android:src="@drawable/ic_mod_food" />
                     </FrameLayout>
 
                     <LinearLayout

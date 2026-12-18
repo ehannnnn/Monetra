@@ -33,18 +33,16 @@
 
             <FrameLayout
                 android:id="@+id/catIconBox"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="@drawable/bg_icon_box"
-                android:backgroundTint="@color/monetra_white">
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_icon_soft_purple">
 
                 <ImageView
                     android:id="@+id/ivCatIcon"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
                     android:layout_gravity="center"
-                    android:src="@drawable/ic_cat_food"
-                    app:tint="@color/monetra_black" />
+                    android:src="@drawable/ic_mod_food" />
             </FrameLayout>
 
             <View

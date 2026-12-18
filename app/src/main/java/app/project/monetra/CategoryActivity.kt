@@ -1,6 +1,7 @@
 package app.project.monetra
 
 import android.app.AlertDialog
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.text.Editable
@@ -22,6 +23,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import app.project.monetra.data.AccountRepository
 import app.project.monetra.data.CategoryCatalog
 import app.project.monetra.data.FormatUtils
 import app.project.monetra.data.TransactionEntity
@@ -42,21 +44,21 @@ data class CategoryTransaction(
     val meta: String,
     val amount: String,
     val isIncome: Boolean,
-    val iconRes: Int = R.drawable.ic_cat_sparkle
+    val iconRes: Int = R.drawable.ic_mod_food
 )
 
 class CategoryActivity : AppCompatActivity() {
 
     private val categories = mutableListOf(
-        CategoryModel("Makanan & Minuman", 0, R.drawable.ic_cat_food, R.color.monetra_purple, false, false),
-        CategoryModel("Transportasi", 0, R.drawable.ic_cat_fuel, R.color.monetra_green, false, false),
-        CategoryModel("Belanja", 0, R.drawable.ic_cat_bag, R.color.monetra_yellow, false, false),
-        CategoryModel("Tagihan", 0, R.drawable.ic_cat_bill, R.color.monetra_red, false, false),
-        CategoryModel("Hiburan", 0, R.drawable.ic_cat_gamepad, R.color.monetra_purple, false, false),
-        CategoryModel("Pendidikan", 0, R.drawable.ic_cat_grad, R.color.monetra_green, false, false),
-        CategoryModel("Lainnya", 0, R.drawable.ic_cat_more, R.color.monetra_gray_text, false, false),
-        CategoryModel("Gaji Bulanan", 0, R.drawable.ic_cat_cash, R.color.monetra_green, false, true),
-        CategoryModel("Freelance", 0, R.drawable.ic_cat_sparkle, R.color.monetra_blue, false, true)
+        CategoryModel("Makanan & Minuman", 0, R.drawable.ic_mod_food, R.color.monetra_purple, false, false),
+        CategoryModel("Transportasi", 0, R.drawable.ic_mod_transport, R.color.monetra_green, false, false),
+        CategoryModel("Belanja", 0, R.drawable.ic_mod_shopping, R.color.monetra_yellow, false, false),
+        CategoryModel("Tagihan", 0, R.drawable.ic_mod_bills, R.color.monetra_red, false, false),
+        CategoryModel("Kesehatan", 0, R.drawable.ic_mod_health, R.color.monetra_purple, false, false),
+        CategoryModel("Pendidikan", 0, R.drawable.ic_mod_bills, R.color.monetra_green, false, false),
+        CategoryModel("Lainnya", 0, R.drawable.ic_mod_more_purple, R.color.monetra_gray_text, false, false),
+        CategoryModel("Gaji Bulanan", 0, R.drawable.ic_mod_wallet, R.color.monetra_green, false, true),
+        CategoryModel("Freelance", 0, R.drawable.ic_mod_bonus, R.color.monetra_blue, false, true)
     )
 
     private var showingIncome = false
@@ -76,7 +78,20 @@ class CategoryActivity : AppCompatActivity() {
         }
 
         repository = TransactionRepository(this)
+        loadCustomCategories()
+
         findViewById<ImageButton>(R.id.btnBack).setOnClickListener { finish() }
+        AccountRepository(this).getUser { user ->
+            val initial = user?.name?.firstOrNull()?.uppercase() ?: "R"
+            findViewById<TextView>(R.id.btnProfileAvatarCat)?.text = initial
+        }
+        findViewById<View>(R.id.btnProfileAvatarCat)?.setOnClickListener {
+            startActivity(
+                Intent(this, MainActivity::class.java).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                }
+            )
+        }
 
         rvCategories = findViewById(R.id.rvCategories)
         tvActiveCount = findViewById(R.id.tvActiveCount)
@@ -113,6 +128,30 @@ class CategoryActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         refreshCounts()
+    }
+
+    private fun saveCustomCategories() {
+        val prefs = getSharedPreferences("monetra_custom_cats", MODE_PRIVATE)
+        val customCats = categories.filter { it.isCustom }
+        val set = customCats.map { "${it.name}|${it.iconRes}|${it.accentColorRes}|${it.isIncome}" }.toSet()
+        prefs.edit().putStringSet("saved_cats", set).apply()
+    }
+
+    private fun loadCustomCategories() {
+        val prefs = getSharedPreferences("monetra_custom_cats", MODE_PRIVATE)
+        val set = prefs.getStringSet("saved_cats", emptySet()) ?: emptySet()
+        for (item in set) {
+            val parts = item.split("|")
+            if (parts.size == 4) {
+                val name = parts[0]
+                val iconRes = parts[1].toIntOrNull() ?: R.drawable.ic_mod_food
+                val colorRes = parts[2].toIntOrNull() ?: R.color.monetra_purple
+                val isInc = parts[3].toBoolean()
+                if (categories.none { it.name.equals(name, true) }) {
+                    categories.add(CategoryModel(name, 0, iconRes, colorRes, true, isInc))
+                }
+            }
+        }
     }
 
     private fun refreshCounts() {
@@ -152,20 +191,67 @@ class CategoryActivity : AppCompatActivity() {
         val previewIconBox = dialogView.findViewById<FrameLayout>(R.id.previewIconBox)
 
         var isModalIncome = showingIncome
-        var selectedIconRes = R.drawable.ic_cat_sparkle
+        var selectedIconRes = R.drawable.ic_mod_food
         var selectedColorRes = R.color.monetra_purple
         var colorNameStr = "Tab Ungu"
 
         fun updatePreview() {
             previewIvIcon.setImageResource(selectedIconRes)
-            previewIconBox.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.monetra_white))
-            previewIvIcon.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.monetra_black))
+            previewIvIcon.imageTintList = null
+            previewIconBox.setBackgroundResource(if (isModalIncome) R.drawable.bg_icon_soft_green else R.drawable.bg_icon_soft_purple)
             tvColorName.text = "● $colorNameStr"
 
             val nameText = etName.text.toString().trim()
             previewTvName.text = if (nameText.isEmpty()) "Skincare" else nameText
             previewTvType.text = if (isModalIncome) "Kategori Pemasukan" else "Kategori Pengeluaran"
             previewTvType.setTextColor(ContextCompat.getColor(this, if (isModalIncome) R.color.monetra_green else R.color.monetra_red))
+        }
+
+        val iconsPengeluaran = listOf(
+            R.drawable.ic_mod_food,
+            R.drawable.ic_mod_transport,
+            R.drawable.ic_mod_shopping,
+            R.drawable.ic_mod_bills,
+            R.drawable.ic_mod_health,
+            R.drawable.ic_mod_more_purple
+        )
+
+        val iconsPemasukan = listOf(
+            R.drawable.ic_mod_wallet,
+            R.drawable.ic_mod_bonus,
+            R.drawable.ic_mod_store,
+            R.drawable.ic_mod_gift,
+            R.drawable.ic_mod_more_green
+        )
+
+        val iconBoxes = listOf(
+            dialogView.findViewById<FrameLayout>(R.id.iconOpt1),
+            dialogView.findViewById<FrameLayout>(R.id.iconOpt2),
+            dialogView.findViewById<FrameLayout>(R.id.iconOpt3),
+            dialogView.findViewById<FrameLayout>(R.id.iconOpt4),
+            dialogView.findViewById<FrameLayout>(R.id.iconOpt5),
+            dialogView.findViewById<FrameLayout>(R.id.iconOpt6)
+        )
+
+        fun bindIcons() {
+            val resList = if (isModalIncome) iconsPemasukan else iconsPengeluaran
+            for (i in iconBoxes.indices) {
+                val box = iconBoxes[i]
+                if (i >= resList.size) {
+                    box?.visibility = View.GONE
+                } else {
+                    box?.visibility = View.VISIBLE
+                    val res = resList[i]
+                    val iv = box?.getChildAt(0) as? ImageView
+                    iv?.setImageResource(res)
+                    box?.setOnClickListener {
+                        selectedIconRes = res
+                        iconBoxes.forEach { it?.backgroundTintList = null }
+                        box.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.monetra_yellow_light))
+                        updatePreview()
+                    }
+                }
+            }
         }
 
         fun updateModalTabs() {
@@ -180,6 +266,7 @@ class CategoryActivity : AppCompatActivity() {
                 btnPemasukan.setBackgroundResource(R.drawable.bg_brutal_button_white)
                 btnPemasukan.setTextColor(ContextCompat.getColor(this, R.color.monetra_black))
             }
+            bindIcons()
             updatePreview()
         }
         updateModalTabs()
@@ -193,25 +280,6 @@ class CategoryActivity : AppCompatActivity() {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })
 
-        // Icon click listeners
-        val icons = listOf(
-            Pair(dialogView.findViewById<FrameLayout>(R.id.iconOpt1), R.drawable.ic_cat_sparkle),
-            Pair(dialogView.findViewById<FrameLayout>(R.id.iconOpt2), R.drawable.ic_cat_food),
-            Pair(dialogView.findViewById<FrameLayout>(R.id.iconOpt3), R.drawable.ic_cat_bag),
-            Pair(dialogView.findViewById<FrameLayout>(R.id.iconOpt4), R.drawable.ic_cat_fuel),
-            Pair(dialogView.findViewById<FrameLayout>(R.id.iconOpt5), R.drawable.ic_cat_bill),
-            Pair(dialogView.findViewById<FrameLayout>(R.id.iconOpt6), R.drawable.ic_cat_gamepad)
-        )
-        for ((box, res) in icons) {
-            box?.setOnClickListener {
-                selectedIconRes = res
-                icons.forEach { it.first?.backgroundTintList = null }
-                box.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.monetra_yellow_light))
-                updatePreview()
-            }
-        }
-
-        // Color click listeners
         val colors = listOf(
             Triple(dialogView.findViewById<View>(R.id.colorOptGreen), R.color.monetra_green, "Tab Hijau"),
             Triple(dialogView.findViewById<View>(R.id.colorOptRed), R.color.monetra_red, "Tab Merah"),
@@ -248,6 +316,7 @@ class CategoryActivity : AppCompatActivity() {
                 isIncome = isModalIncome
             )
             categories.add(newCat)
+            saveCustomCategories()
             showingIncome = isModalIncome
             updateList()
             Toast.makeText(this, "Kategori '$name' berhasil ditambahkan", Toast.LENGTH_SHORT).show()
@@ -268,6 +337,7 @@ class CategoryActivity : AppCompatActivity() {
         dialogView.findViewById<TextView>(R.id.btnCancelDeleteCat).setOnClickListener { dialog.dismiss() }
         dialogView.findViewById<TextView>(R.id.btnConfirmDeleteCat).setOnClickListener {
             categories.remove(cat)
+            saveCustomCategories()
             updateList()
             Toast.makeText(this, "Kategori '${cat.name}' dihapus", Toast.LENGTH_SHORT).show()
             dialog.dismiss()
@@ -303,7 +373,9 @@ class CategoryActivity : AppCompatActivity() {
         refreshDetail()
 
         dialogView.findViewById<TextView>(R.id.btnAddTxInFolder).setOnClickListener {
-            showAddTransactionDialog(cat) { refreshDetail() }
+            showAddTransactionDialog(cat) {
+                refreshDetail()
+            }
         }
 
         dialogView.findViewById<ImageView>(R.id.btnCloseDetail).setOnClickListener { dialog.dismiss() }
@@ -337,26 +409,21 @@ class CategoryActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            val rawAmount = amountStr.filter { it.isDigit() }.toLongOrNull() ?: 0L
-            if (rawAmount <= 0L) {
-                Toast.makeText(this, "Nominal harus lebih dari 0", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
+            val rawAmount = amountStr.toLongOrNull() ?: 0L
+            val newTx = TransactionEntity(
+                type = if (cat.isIncome) TransactionEntity.TYPE_INCOME else TransactionEntity.TYPE_EXPENSE,
+                amount = rawAmount,
+                category = cat.name,
+                description = title,
+                dateMillis = System.currentTimeMillis(),
+                source = "manual"
+            )
 
-            repository.insert(
-                TransactionEntity(
-                    type = if (cat.isIncome) TransactionEntity.TYPE_INCOME else TransactionEntity.TYPE_EXPENSE,
-                    amount = rawAmount,
-                    category = cat.name,
-                    description = title,
-                    dateMillis = System.currentTimeMillis(),
-                    source = "MANUAL"
-                )
-            ) {
+            repository.insert(newTx) {
                 onAdded()
                 Toast.makeText(this, "Transaksi '$title' ditambahkan", Toast.LENGTH_SHORT).show()
+                dialog.dismiss()
             }
-            dialog.dismiss()
         }
 
         dialog.show()
@@ -379,25 +446,22 @@ class CategoryActivity : AppCompatActivity() {
             repository.deleteById(tx.id) {
                 onDeleted()
                 Toast.makeText(this, "Transaksi '${tx.title}' berhasil dihapus", Toast.LENGTH_SHORT).show()
+                dialog.dismiss()
             }
-            dialog.dismiss()
         }
 
         dialog.show()
     }
-
-    private fun TransactionEntity.toCategoryTransaction(): CategoryTransaction {
-        val income = type == TransactionEntity.TYPE_INCOME
-        return CategoryTransaction(
-            id = id,
-            title = description,
-            meta = "${category} • ${FormatUtils.relativeDate(dateMillis)}",
-            amount = FormatUtils.signedRupiah(amount, income),
-            isIncome = income,
-            iconRes = CategoryCatalog.iconFor(category)
-        )
-    }
 }
+
+private fun TransactionEntity.toCategoryTransaction() = CategoryTransaction(
+    id = id,
+    title = description,
+    meta = "$category • ${FormatUtils.relativeDate(dateMillis)}",
+    amount = FormatUtils.signedRupiah(amount, type == TransactionEntity.TYPE_INCOME),
+    isIncome = type == TransactionEntity.TYPE_INCOME,
+    iconRes = CategoryCatalog.iconFor(category)
+)
 
 class CategoryAdapter(
     private val items: List<CategoryModel>,
@@ -431,9 +495,9 @@ class CategoryAdapter(
 
         holder.folderTabColor.backgroundTintList = ColorStateList.valueOf(colorInt)
         holder.dotAccent.backgroundTintList = ColorStateList.valueOf(colorInt)
-        holder.catIconBox.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.monetra_white))
+        holder.catIconBox.setBackgroundResource(if (item.isIncome) R.drawable.bg_icon_soft_green else R.drawable.bg_icon_soft_purple)
         holder.ivCatIcon.setImageResource(item.iconRes)
-        holder.ivCatIcon.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.monetra_black))
+        holder.ivCatIcon.imageTintList = null
         holder.tvCatName.text = item.name
         holder.tvTxCount.text = "${item.txCount} transaksi"
 
@@ -476,9 +540,10 @@ class CategoryTransactionAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
         val context = holder.itemView.context
-        holder.iconContainer.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.monetra_white))
+        holder.iconContainer.backgroundTintList = null
+        holder.iconContainer.setBackgroundResource(if (item.isIncome) R.drawable.bg_icon_soft_green else R.drawable.bg_icon_soft_purple)
         holder.ivCategoryIcon.setImageResource(item.iconRes)
-        holder.ivCategoryIcon.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.monetra_black))
+        holder.ivCategoryIcon.imageTintList = null
 
         holder.tvTitle.text = item.title
         holder.tvMeta.text = item.meta
