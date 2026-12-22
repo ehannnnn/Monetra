@@ -19,21 +19,17 @@ class GeminiClient(
 
     private companion object {
         const val TAG = "GeminiClient"
+        const val MAX_RETRIES = 2
+        const val RETRY_DELAY_MS = 1_000L
+
+        // Kode sementara dari server: sibuk, kena batas, atau gangguan sesaat.
+        val RETRYABLE_CODES = setOf(429, 500, 503, 504)
     }
 
     fun interpret(text: String, now: Long = System.currentTimeMillis()): TransactionDraft? {
         if (!isConfigured()) return null
 
         return try {
-            val connection = (URL(endpoint()).openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                connectTimeout = 8_000
-                readTimeout = 8_000
-                doOutput = true
-                setRequestProperty("Content-Type", "application/json; charset=utf-8")
-                setRequestProperty("x-goog-api-key", apiKey)
-            }
-
             val payload = JSONObject().apply {
                 put(
                     "systemInstruction",
@@ -65,17 +61,7 @@ class GeminiClient(
                 )
             }
 
-            connection.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
-
-            if (connection.responseCode !in 200..299) {
-                val errorBody = connection.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
-                Log.w(TAG, "Gemini HTTP ${connection.responseCode}: ${errorBody.take(300)}")
-                connection.disconnect()
-                return null
-            }
-
-            val response = connection.inputStream.bufferedReader().use { it.readText() }
-            connection.disconnect()
+            val response = post(payload.toString()) ?: return null
 
             val root = JSONObject(response)
             val candidates = root.optJSONArray("candidates") ?: return null
@@ -91,6 +77,42 @@ class GeminiClient(
             Log.w(TAG, "Gemini gagal: ${e.javaClass.simpleName}: ${e.message}")
             null
         }
+    }
+
+    /**
+     * Mengirim request. Bila server membalas kode sementara (mis. 503 "high demand"),
+     * dicoba ulang sampai MAX_RETRIES kali dengan jeda yang makin panjang.
+     * Mengembalikan isi respons, atau null bila akhirnya gagal.
+     */
+    private fun post(payload: String): String? {
+        for (attempt in 0..MAX_RETRIES) {
+            val connection = (URL(endpoint()).openConnection() as HttpURLConnection).apply {
+                requestMethod = "POST"
+                connectTimeout = 8_000
+                readTimeout = 20_000 // model 3.x "berpikir" dulu, 8 detik sering tidak cukup
+                doOutput = true
+                setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                setRequestProperty("x-goog-api-key", apiKey)
+            }
+
+            try {
+                connection.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+
+                val code = connection.responseCode
+                if (code in 200..299) {
+                    return connection.inputStream.bufferedReader().use { it.readText() }
+                }
+
+                val errorBody = connection.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
+                Log.w(TAG, "Gemini HTTP $code (percobaan ${attempt + 1}): ${errorBody.take(300)}")
+                if (code !in RETRYABLE_CODES || attempt == MAX_RETRIES) return null
+            } finally {
+                connection.disconnect()
+            }
+
+            Thread.sleep(RETRY_DELAY_MS * (attempt + 1))
+        }
+        return null
     }
 
     private fun endpoint(): String =
