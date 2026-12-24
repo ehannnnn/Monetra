@@ -10,6 +10,7 @@ import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
 import java.net.URL
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
@@ -215,12 +216,24 @@ class GeminiClient(
         )
     }
 
+    /**
+     * Gemini hanya mengembalikan tanggal (YYYY-MM-DD). Jam diambil dari "sekarang",
+     * sama seperti RuleBasedParser, supaya transaksi tidak tercatat pukul 00:00.
+     */
     private fun parseDate(raw: String, now: Long): Long {
         if (raw.isBlank()) return now
         return try {
             val format = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { isLenient = false }
-            val parsed = format.parse(raw)?.time ?: return now
-            if (parsed > now) now else parsed
+            val day = format.parse(raw) ?: return now
+            val clock = Calendar.getInstance().apply { timeInMillis = now }
+            val result = Calendar.getInstance().apply {
+                timeInMillis = day.time
+                set(Calendar.HOUR_OF_DAY, clock.get(Calendar.HOUR_OF_DAY))
+                set(Calendar.MINUTE, clock.get(Calendar.MINUTE))
+                set(Calendar.SECOND, clock.get(Calendar.SECOND))
+                set(Calendar.MILLISECOND, clock.get(Calendar.MILLISECOND))
+            }.timeInMillis
+            if (result > now) now else result
         } catch (_: Exception) {
             now
         }
