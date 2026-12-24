@@ -1,29 +1,53 @@
 package app.project.monetra.ai
 
+import android.os.SystemClock
 import android.util.Log
 import app.project.monetra.data.CategoryCatalog
 import app.project.monetra.data.TransactionEntity
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
+import java.net.SocketTimeoutException
 import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 class GeminiClient(
     private val apiKey: String,
     private val model: String
 ) {
-    fun isConfigured(): Boolean = apiKey.isNotBlank()
+    // GEMINI_MODEL boleh berisi beberapa nama dipisah koma. Urutan = prioritas.
+    // Contoh: "model-a, model-b, model-c"
+    private val models: List<String> =
+        model.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+
+    fun isConfigured(): Boolean = apiKey.isNotBlank() && models.isNotEmpty()
+
+    private sealed class Reply {
+        class Ok(val body: String) : Reply()
+
+        // Gangguan sementara: sibuk (503), kena batas (429), gangguan server, atau timeout.
+        object Busy : Reply()
+
+        // Model sudah tidak ada (404).
+        object Gone : Reply()
+    }
 
     private companion object {
         const val TAG = "GeminiClient"
-        const val MAX_RETRIES = 2
         const val RETRY_DELAY_MS = 1_000L
+        const val SINGLE_MODEL_ATTEMPTS = 3
+        const val COOLDOWN_MS = 60_000L
+        const val TOTAL_BUDGET_MS = 25_000L
+        const val MIN_ATTEMPT_MS = 2_000L
+        const val CONNECT_TIMEOUT_MS = 8_000
+        const val READ_TIMEOUT_MS = 20_000 // model 3.x "berpikir" dulu, 8 detik sering tidak cukup
 
-        // Kode sementara dari server: sibuk, kena batas, atau gangguan sesaat.
-        val RETRYABLE_CODES = setOf(429, 500, 503, 504)
+        // Status model dipakai bersama semua instance selama proses aplikasi hidup.
+        val cooldownUntil = ConcurrentHashMap<String, Long>()
+        val goneModels: MutableSet<String> = ConcurrentHashMap.newKeySet<String>()
     }
 
     fun interpret(text: String, now: Long = System.currentTimeMillis()): TransactionDraft? {
@@ -80,43 +104,88 @@ class GeminiClient(
     }
 
     /**
-     * Mengirim request. Bila server membalas kode sementara (mis. 503 "high demand"),
-     * dicoba ulang sampai MAX_RETRIES kali dengan jeda yang makin panjang.
-     * Mengembalikan isi respons, atau null bila akhirnya gagal.
+     * Mencoba model satu per satu sesuai urutan daftar.
+     * - Model yang sedang istirahat atau sudah tidak ada (404) dilewati.
+     * - Model yang gagal sementara istirahat COOLDOWN_MS, lalu otomatis dicoba lagi
+     *   pada kalimat berikutnya setelah masa itu lewat.
+     * - Bila hanya ada satu model, percobaan ulang dilakukan pada model itu.
+     * - Total waktu per kalimat dibatasi TOTAL_BUDGET_MS.
+     * Mengembalikan isi respons, atau null bila semua model gagal.
      */
     private fun post(payload: String): String? {
-        for (attempt in 0..MAX_RETRIES) {
-            val connection = (URL(endpoint()).openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                connectTimeout = 8_000
-                readTimeout = 20_000 // model 3.x "berpikir" dulu, 8 detik sering tidak cukup
-                doOutput = true
-                setRequestProperty("Content-Type", "application/json; charset=utf-8")
-                setRequestProperty("x-goog-api-key", apiKey)
-            }
+        val deadline = SystemClock.elapsedRealtime() + TOTAL_BUDGET_MS
+        val attempts = if (models.size == 1) SINGLE_MODEL_ATTEMPTS else 1
 
-            try {
-                connection.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+        for (name in models) {
+            if (isSkipped(name)) continue
 
-                val code = connection.responseCode
-                if (code in 200..299) {
-                    return connection.inputStream.bufferedReader().use { it.readText() }
+            for (attempt in 1..attempts) {
+                val remaining = deadline - SystemClock.elapsedRealtime()
+                if (remaining < MIN_ATTEMPT_MS) return null
+
+                when (val reply = request(name, payload, remaining)) {
+                    is Reply.Ok -> {
+                        Log.i(TAG, "Dijawab oleh $name")
+                        return reply.body
+                    }
+                    is Reply.Gone -> {
+                        goneModels.add(name)
+                        break
+                    }
+                    is Reply.Busy -> {
+                        if (attempt < attempts) {
+                            Thread.sleep(RETRY_DELAY_MS * attempt)
+                        } else {
+                            cooldownUntil[name] = SystemClock.elapsedRealtime() + COOLDOWN_MS
+                            Log.w(TAG, "$name istirahat ${COOLDOWN_MS / 1000} detik")
+                        }
+                    }
                 }
-
-                val errorBody = connection.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
-                Log.w(TAG, "Gemini HTTP $code (percobaan ${attempt + 1}): ${errorBody.take(300)}")
-                if (code !in RETRYABLE_CODES || attempt == MAX_RETRIES) return null
-            } finally {
-                connection.disconnect()
             }
-
-            Thread.sleep(RETRY_DELAY_MS * (attempt + 1))
         }
         return null
     }
 
-    private fun endpoint(): String =
-        "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent"
+    private fun isSkipped(name: String): Boolean =
+        name in goneModels || (cooldownUntil[name] ?: 0L) > SystemClock.elapsedRealtime()
+
+    private fun request(name: String, payload: String, remainingMs: Long): Reply {
+        val connection = (URL(endpoint(name)).openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            connectTimeout = CONNECT_TIMEOUT_MS
+            readTimeout = minOf(READ_TIMEOUT_MS.toLong(), remainingMs).toInt()
+            doOutput = true
+            setRequestProperty("Content-Type", "application/json; charset=utf-8")
+            setRequestProperty("x-goog-api-key", apiKey)
+        }
+
+        try {
+            connection.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+
+            val code = connection.responseCode
+            if (code in 200..299) {
+                return Reply.Ok(connection.inputStream.bufferedReader().use { it.readText() })
+            }
+
+            val errorBody = connection.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
+            Log.w(TAG, "Gemini[$name] HTTP $code: ${errorBody.take(300)}")
+
+            return when (code) {
+                404 -> Reply.Gone
+                // Key ditolak: model lain pasti ikut gagal, jadi hentikan semuanya.
+                401, 403 -> throw IllegalStateException("Key ditolak (HTTP $code)")
+                else -> Reply.Busy
+            }
+        } catch (e: SocketTimeoutException) {
+            Log.w(TAG, "Gemini[$name] timeout")
+            return Reply.Busy
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    private fun endpoint(name: String): String =
+        "https://generativelanguage.googleapis.com/v1beta/models/$name:generateContent"
 
     private fun parseDraft(json: JSONObject, now: Long): TransactionDraft {
         val type = when (json.optString("type").uppercase(Locale.US)) {

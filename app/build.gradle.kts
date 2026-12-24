@@ -16,7 +16,7 @@ fun buildConfigString(value: String): String =
     "\"${value.replace("\\", "\\\\").replace("\"", "\\\"")}\""
 
 val geminiApiKey = localProperties.getProperty("GEMINI_API_KEY", "")
-val geminiModel = localProperties.getProperty("GEMINI_MODEL", "gemini-2.5-flash")
+val geminiModel = localProperties.getProperty("GEMINI_MODEL", "gemini-3-flash-preview,gemini-flash-lite-latest,gemini-3.5-flash-lite")
 
 android {
     namespace = "app.project.monetra"
