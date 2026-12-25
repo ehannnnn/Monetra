@@ -11,6 +11,8 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import app.project.monetra.data.AccountRepository
 import app.project.monetra.data.NotificationRepository
@@ -37,6 +39,14 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        ViewCompat.setOnApplyWindowInsetsListener(view.findViewById(R.id.topBar)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val originalTop = (v.tag as? Int) ?: v.paddingTop
+            v.tag = originalTop
+            v.setPadding(v.paddingLeft, originalTop + systemBars.top, v.paddingRight, v.paddingBottom)
+            insets
+        }
 
         rootView = view
 

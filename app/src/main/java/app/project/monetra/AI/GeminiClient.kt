@@ -1,5 +1,6 @@
 package app.project.monetra.ai
 
+import android.content.Context
 import android.os.SystemClock
 import android.util.Log
 import app.project.monetra.data.CategoryCatalog
@@ -51,7 +52,7 @@ class GeminiClient(
         val goneModels: MutableSet<String> = ConcurrentHashMap.newKeySet<String>()
     }
 
-    fun interpret(text: String, now: Long = System.currentTimeMillis()): TransactionDraft? {
+    fun interpret(text: String, now: Long = System.currentTimeMillis(), context: Context? = null): TransactionDraft? {
         if (!isConfigured()) return null
 
         return try {
@@ -60,7 +61,7 @@ class GeminiClient(
                     "systemInstruction",
                     JSONObject().put(
                         "parts",
-                        JSONArray().put(JSONObject().put("text", systemPrompt(now)))
+                        JSONArray().put(JSONObject().put("text", systemPrompt(now, context)))
                     )
                 )
                 put(
@@ -97,7 +98,7 @@ class GeminiClient(
             val rawText = parts.optJSONObject(0)?.optString("text").orEmpty()
             if (rawText.isBlank()) return null
 
-            parseDraft(JSONObject(stripCodeFence(rawText)), now)
+            parseDraft(JSONObject(stripCodeFence(rawText)), now, context)
         } catch (e: Exception) {
             Log.w(TAG, "Gemini gagal: ${e.javaClass.simpleName}: ${e.message}")
             null
@@ -188,14 +189,14 @@ class GeminiClient(
     private fun endpoint(name: String): String =
         "https://generativelanguage.googleapis.com/v1beta/models/$name:generateContent"
 
-    private fun parseDraft(json: JSONObject, now: Long): TransactionDraft {
+    private fun parseDraft(json: JSONObject, now: Long, context: Context?): TransactionDraft {
         val type = when (json.optString("type").uppercase(Locale.US)) {
             TransactionEntity.TYPE_INCOME -> TransactionEntity.TYPE_INCOME
             else -> TransactionEntity.TYPE_EXPENSE
         }
 
         val amount = json.optLong("amount", 0L).takeIf { it > 0L }
-        val allowedCategories = CategoryCatalog.forType(type)
+        val allowedCategories = CategoryCatalog.forType(type, context)
         val rawCategory = json.optString("category").trim()
         val category = rawCategory.takeIf { it in allowedCategories } ?: "Lainnya"
         val description = json.optString("description").trim().ifBlank { category }
@@ -249,8 +250,10 @@ class GeminiClient(
             .trim()
     }
 
-    private fun systemPrompt(now: Long): String {
+    private fun systemPrompt(now: Long, context: Context?): String {
         val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(now))
+        val expenseList = CategoryCatalog.expense(context).joinToString(", ")
+        val incomeList = CategoryCatalog.income(context).joinToString(", ")
         return """
             Anda adalah mesin ekstraksi transaksi keuangan pribadi berbahasa Indonesia.
             Kembalikan HANYA JSON valid, tanpa markdown dan tanpa penjelasan.
@@ -272,8 +275,8 @@ class GeminiClient(
             - Jangan menebak nominal jika tidak disebutkan. Isi amount 0 dan jelaskan di note.
             - Tanggal tidak boleh melewati hari ini.
             - Pilih kategori hanya dari daftar berikut.
-            - Pengeluaran: ${CategoryCatalog.expense.joinToString(", ")}.
-            - Pemasukan: ${CategoryCatalog.income.joinToString(", ")}.
+            - Pengeluaran: $expenseList.
+            - Pemasukan: $incomeList.
             - Tanggal hari ini: $today.
         """.trimIndent()
     }

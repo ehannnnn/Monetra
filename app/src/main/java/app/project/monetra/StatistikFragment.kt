@@ -9,6 +9,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import app.project.monetra.data.CategoryCatalog
 import app.project.monetra.data.FormatUtils
@@ -54,6 +56,14 @@ class StatistikFragment : Fragment(R.layout.fragment_statistik) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        ViewCompat.setOnApplyWindowInsetsListener(view.findViewById(R.id.headerStat)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val originalTop = (v.tag as? Int) ?: v.paddingTop
+            v.tag = originalTop
+            v.setPadding(v.paddingLeft, originalTop + systemBars.top, v.paddingRight, v.paddingBottom)
+            insets
+        }
 
         rootView = view
         repository = TransactionRepository(requireContext())

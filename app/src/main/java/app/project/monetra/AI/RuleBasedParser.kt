@@ -1,5 +1,6 @@
 package app.project.monetra.ai
 
+import android.content.Context
 import app.project.monetra.data.CategoryCatalog
 import app.project.monetra.data.TransactionEntity
 import java.util.Calendar
@@ -64,7 +65,7 @@ object RuleBasedParser {
         )
     )
 
-    fun parse(input: String, now: Long = System.currentTimeMillis()): TransactionDraft {
+    fun parse(input: String, now: Long = System.currentTimeMillis(), context: Context? = null): TransactionDraft {
         val text = input.trim()
         val lower = text.lowercase()
         val amountMatches = amountRegex.findAll(text).mapNotNull { match ->
@@ -88,7 +89,7 @@ object RuleBasedParser {
             else -> TransactionEntity.TYPE_EXPENSE
         }
 
-        val category = detectCategory(lower, type)
+        val category = detectCategory(lower, type, context)
         val description = buildDescription(text, amountMatches, category)
         val dateMillis = parseDate(lower, now)
         val needsReview = amount == null
@@ -145,7 +146,21 @@ object RuleBasedParser {
         }
     }
 
-    private fun detectCategory(lower: String, type: String): String {
+    private fun detectCategory(lower: String, type: String, context: Context?): String {
+        val customCats = CategoryCatalog.forType(type, context)
+            .filter { it !in CategoryCatalog.expense && it !in CategoryCatalog.income }
+
+        for (cat in customCats) {
+            val catLower = cat.lowercase()
+            if (lower.contains(catLower)) {
+                return cat
+            }
+            val words = catLower.split(Regex("\\s+")).filter { it.length > 2 }
+            if (words.isNotEmpty() && words.all { lower.contains(it) }) {
+                return cat
+            }
+        }
+
         for ((category, keywords) in categoryKeywords) {
             if (keywords.any { lower.contains(it) }) return category
         }
@@ -208,5 +223,5 @@ object RuleBasedParser {
         return calendar.timeInMillis
     }
 
-    fun categoriesFor(type: String): List<String> = CategoryCatalog.forType(type)
+    fun categoriesFor(type: String, context: Context? = null): List<String> = CategoryCatalog.forType(type, context)
 }

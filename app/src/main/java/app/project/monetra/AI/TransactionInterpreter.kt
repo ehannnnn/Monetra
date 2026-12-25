@@ -1,11 +1,13 @@
 package app.project.monetra.ai
 
+import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import app.project.monetra.data.FormatUtils
 import java.util.concurrent.Executors
 
 class TransactionInterpreter(
+    private val context: Context,
     private val geminiClient: GeminiClient,
     private val isAiEnabled: () -> Boolean = { true }
 ) {
@@ -16,9 +18,9 @@ class TransactionInterpreter(
 
     fun interpret(text: String, onResult: (TransactionDraft) -> Unit) {
         executor.execute {
-            val ruleDraft = RuleBasedParser.parse(text)
+            val ruleDraft = RuleBasedParser.parse(text, context = context)
             val aiDraft = if (isAiConfigured()) {
-                geminiClient.interpret(text)
+                geminiClient.interpret(text, context = context)
             } else {
                 null
             }

@@ -83,6 +83,14 @@ class ChatFragment : Fragment(R.layout.fragment_chat) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        ViewCompat.setOnApplyWindowInsetsListener(view.findViewById(R.id.topBarChat)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val originalTop = (v.tag as? Int) ?: v.paddingTop
+            v.tag = originalTop
+            v.setPadding(v.paddingLeft, originalTop + systemBars.top, v.paddingRight, v.paddingBottom)
+            insets
+        }
+
         repository = TransactionRepository(requireContext())
 
         notificationRepository = NotificationRepository(requireContext())
@@ -90,6 +98,7 @@ class ChatFragment : Fragment(R.layout.fragment_chat) {
         val session = SessionManager(requireContext())
 
         interpreter = TransactionInterpreter(
+            requireContext(),
             GeminiClient(
                 BuildConfig.GEMINI_API_KEY,
                 BuildConfig.GEMINI_MODEL
@@ -299,7 +308,7 @@ class ChatFragment : Fragment(R.layout.fragment_chat) {
     private fun showManualSheet() {
         val draft = TransactionDraft(
             type = app.project.monetra.data.TransactionEntity.TYPE_EXPENSE,
-            category = CategoryCatalog.expense.first(),
+            category = CategoryCatalog.expense(requireContext()).first(),
             description = "",
             dateMillis = System.currentTimeMillis(),
             source = TransactionDraft.SOURCE_MANUAL
