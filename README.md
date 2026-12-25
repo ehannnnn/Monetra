@@ -24,6 +24,14 @@ Dengan Monetra, pengguna dapat memantau kesehatan finansial mereka melalui ringk
   - Perlindungan data pribadi dan akses aplikasi menggunakan PIN serta autentikasi biometrik (*Fingerprint / Face Unlock* via AndroidX Biometric).
 6. **Notifikasi & Pengingat Keuangan**
   - Sistem notifikasi dalam aplikasi untuk mencatat riwayat aktivitas dan konfirmasi penyimpanan transaksi.
+7. **Backup & Restore Data**
+  - Memungkinkan pengguna mengekspor data transaksi dan kategori kustom ke dalam file backup berformat JSON.
+  - Menyimpan file backup melalui Android Storage Access Framework sehingga pengguna dapat menentukan lokasi penyimpanan.
+  - Mendukung pemulihan data (*Import*) dari file backup Monetra.
+  - Menyediakan dua mode pemulihan data:
+    - **Merge**: Menggabungkan data dari backup dengan data yang sudah ada tanpa menghapus transaksi lama.
+    - **Replace**: Menghapus transaksi dan kategori kustom yang ada, kemudian menggantinya dengan data dari backup. Kategori bawaan Monetra tetap dipertahankan.
+  - Melakukan validasi identitas aplikasi, versi backup, serta struktur dan isi data sebelum proses pemulihan.
 
 ---
 
@@ -48,6 +56,10 @@ Dengan Monetra, pengguna dapat memantau kesehatan finansial mereka melalui ringk
 - **AI & NLP**: Google Gemini API (`v1beta` HTTP client with JSON response parsing)
 - **Keamanan**: AndroidX Biometric Library (`androidx.biometric`)
 - **Build System**: Gradle with Kotlin DSL (`build.gradle.kts`), Android Gradle Plugin (AGP)
+- **Backup & Data Serialization**:
+  - Gson (JSON serialization dan deserialization).
+  - Android Storage Access Framework (SAF) melalui `CreateDocument` dan `OpenDocument` untuk menyimpan dan memilih file backup.
+  - Kotlin Coroutines untuk menjalankan proses backup dan restore secara asynchronous.
 
 ---
 
@@ -87,6 +99,13 @@ app/src/main/java/app/project/monetra/
 ├── data/
 │   ├── AccountDatabase.kt           # Room Database untuk akun/pengguna
 │   ├── AccountRepository.kt         # Repository data akun
+│   ├── BackupCategoryMapper.kt      # Mapping ikon dan warna kategori untuk format backup
+│   ├── BackupExportManager.kt       # Pengelola proses ekspor data backup
+│   ├── BackupImportManager.kt       # Pengelola validasi dan pemulihan data backup
+│   ├── BackupJsonManager.kt         # Serialisasi dan deserialisasi JSON
+│   ├── BackupMapper.kt              # Mapping transaksi ke dan dari format backup
+│   ├── BackupModels.kt              # Model data backup
+│   ├── BackupRepository.kt          # Pengambilan data transaksi dan kategori kustom
 │   ├── CategoryCatalog.kt           # Katalog kategori default & kustom (SharedPreferences)
 │   ├── FormatUtils.kt               # Utilitas formatting Rupiah & tanggal
 │   ├── MonetraDatabase.kt           # Room Database utama transaksi
