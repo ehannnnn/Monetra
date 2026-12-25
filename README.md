@@ -1,1 +1,113 @@
-Monetra
+# Monetra 💰📱
+
+## 📝 Deskripsi & Definisi Aplikasi
+**Monetra** adalah aplikasi pencatatan dan pengelolaan keuangan pribadi berbasis Android yang dirancang dengan antarmuka modern, interaktif, dan intuitif. Monetra memanfaatkan kecerdasan buatan (**Google Gemini API**) serta **Rule-Based Parser** (Regex) untuk memungkinkan pengguna mencatat transaksi keuangan (pemasukan dan pengeluaran) secara instan dan natural hanya melalui percakapan teks (*chat*) atau suara (*voice input*). 
+
+Dengan Monetra, pengguna dapat memantau kesehatan finansial mereka melalui ringkasan saldo, grafik statistik interaktif, manajemen kategori fleksibel (bawaan maupun kustom), serta fitur keamanan biometrik.
+
+---
+
+## ✨ Fitur Utama
+1. **Pencatatan Transaksi Pintar (AI & Natural Language Processing)**
+   - Ekstraksi otomatis nominal, kategori, dan tanggal dari kalimat sehari-hari (contoh: *"nasi padang 20rb"*, *"tadi beli bensin 30 ribu"*).
+   - Mendukung input suara (*Voice Input*) dengan transkripsi otomatis ke dalam chat transaksi.
+   - Dual-engine: Menggunakan Google Gemini API dengan fallback otomatis ke *Rule-Based Parser* jika AI tidak aktif atau offline.
+2. **Manajemen Kategori Kustom & Bawaan**
+   - Menyediakan kategori bawaan (*pre-built*) untuk pengeluaran dan pemasukan.
+   - Memungkinkan pengguna membuat kategori kustom baru lengkap dengan pilihan ikon dan warna aksen yang otomatis terintegrasi langsung ke sistem chat transaksi dan parser AI/Regex.
+3. **Dashboard & Statistik Keuangan**
+   - Menampilkan ringkasan total saldo, pemasukan, dan pengeluaran secara real-time.
+   - Grafik interaktif (*Bar Chart*, *Donut Chart*, *Weekly Bar Chart*) untuk menganalisis tren pengeluaran dan kategori tertinggi.
+4. **Riwayat & Laporan Transaksi**
+   - Daftar riwayat transaksi lengkap dengan filter tanggal dan kategori, serta opsi pencarian dan penghapusan transaksi.
+5. **Keamanan & Autentikasi**
+   - Perlindungan data pribadi dan akses aplikasi menggunakan PIN serta autentikasi biometrik (*Fingerprint / Face Unlock* via AndroidX Biometric).
+6. **Notifikasi & Pengingat Keuangan**
+   - Sistem notifikasi dalam aplikasi untuk mencatat riwayat aktivitas dan konfirmasi penyimpanan transaksi.
+
+---
+
+## 🛠️ Tech Stack
+- **Bahasa Pemrograman**: Kotlin
+- **UI Framework & Design**: 
+  - Android Views (XML layouts, ConstraintLayout, Material Design Components)
+  - Custom Views (`DashboardBarChartView`, `DonutChartView`, `WeeklyBarChartView`, `VoiceVisualizer`)
+  - Typography: Plus Jakarta Sans & Space Grotesk
+- **Arsitektur & Pola Desain**: Repository Pattern, Layered Architecture
+- **Database & Penyimpanan Lokal**: 
+  - Room Database (`Room`, `Room KTX`, `KSP` for SQLite ORM)
+  - SharedPreferences (untuk sesi pengguna, pengaturan AI, dan penyimpanan kategori kustom)
+- **AI & NLP**: Google Gemini API (`v1beta` HTTP client with JSON response parsing)
+- **Keamanan**: AndroidX Biometric Library (`androidx.biometric`)
+- **Build System**: Gradle with Kotlin DSL (`build.gradle.kts`), Android Gradle Plugin (AGP)
+
+---
+
+## 🏛️ Arsitektur Aplikasi
+Monetra menggunakan **Layered Architecture (Arsitektur Berlapis)** dengan pemisahan tanggung jawab yang jelas:
+
+```mermaid
+graph TD
+    UI[UI Layer: Activities & Fragments] --> Interactor[AI & Interpreter Layer: TransactionInterpreter]
+    Interactor --> Parser[RuleBasedParser & GeminiClient]
+    UI --> Repo[Data Layer: Repositories]
+    Parser --> Repo
+    Repo --> DB[(Room Database & SharedPreferences)]
+```
+
+1. **UI Layer (Presentation)**:
+   - Terdiri dari `Activity` dan `Fragment` (`MainActivity`, `ChatFragment`, `DashboardFragment`, `StatistikFragment`, `RiwayatActivity`, `CategoryActivity`, `VoiceActivity`, `TransactionConfirmationSheet`, dll.) yang menangani interaksi pengguna dan pembaruan UI.
+2. **AI & Interpreter Layer**:
+   - `TransactionInterpreter`: Mengkoordinasikan pemrosesan teks input pengguna.
+   - `GeminiClient`: Mengirimkan *prompt* ke Google Gemini API untuk ekstraksi data berbasis AI.
+   - `RuleBasedParser`: Melakukan ekstraksi nominal, tanggal, dan deteksi kategori berbasis aturan (Regex & Keyword Matching), termasuk mendeteksi kategori kustom buatan pengguna.
+3. **Data / Repository Layer**:
+   - Berisi `TransactionRepository`, `AccountRepository`, `NotificationRepository`, serta DAO (`TransactionDao`, dll.) yang menjembatani akses ke **Room Database** dan SharedPreferences.
+
+---
+
+## 📂 Struktur Proyek
+Struktur direktori utama proyek di dalam `app/src/main/java/app/project/monetra/`:
+
+```text
+app/src/main/java/app/project/monetra/
+├── ai/
+│   ├── GeminiClient.kt              # Klien API Google Gemini untuk ekstraksi transaksi AI
+│   ├── RuleBasedParser.kt           # Parser berbasis aturan & regex untuk ekstraksi teks
+│   ├── TransactionDraft.kt          # Model data draf hasil ekstraksi teks/suara
+│   └── TransactionInterpreter.kt    # Koordinator pemrosesan teks (AI + Rule-Based)
+├── data/
+│   ├── AccountDatabase.kt           # Room Database untuk akun/pengguna
+│   ├── AccountRepository.kt         # Repository data akun
+│   ├── CategoryCatalog.kt           # Katalog kategori default & kustom (SharedPreferences)
+│   ├── FormatUtils.kt               # Utilitas formatting Rupiah & tanggal
+│   ├── MonetraDatabase.kt           # Room Database utama transaksi
+│   ├── NotificationDao.kt           # Data Access Object untuk notifikasi
+│   ├── NotificationEntity.kt        # Entitas tabel notifikasi
+│   ├── NotificationRepository.kt    # Repository notifikasi
+│   ├── PinHasher.kt                 # Utilitas hashing PIN keamanan
+│   ├── SessionManager.kt            # Manajemen sesi & preferensi AI
+│   ├── TransactionDao.kt            # Data Access Object untuk transaksi
+│   ├── TransactionEntity.kt         # Entitas tabel transaksi keuangan
+│   ├── TransactionRepository.kt     # Repository transaksi
+│   ├── UserDao.kt                   # Data Access Object untuk user
+│   └── UserEntity.kt                # Entitas tabel user
+├── CategoryActivity.kt              # Aktivitas manajemen kategori & kategori kustom
+├── ChatFragment.kt                  # Fragment utama pencatatan transaksi via chat/AI
+├── DashboardBarChartView.kt         # Custom View grafik bar dashboard
+├── DashboardFragment.kt             # Fragment beranda/dashboard keuangan
+├── DonutChartView.kt                # Custom View grafik donut persentase kategori
+├── LoginActivity.kt                 # Aktivitas login & autentikasi biometrik/PIN
+├── MainActivity.kt                  # Aktivitas utama wadah navigasi bottom bar
+├── NotificationAdapter.kt           # Adapter RecyclerView notifikasi
+├── NotificationDialog.kt            # Dialog daftar notifikasi
+├── ProfileFragment.kt               # Fragment profil & pengaturan akun/AI
+├── RegistrasiActivity.kt            # Aktivitas pendaftaran akun baru
+├── RiwayatActivity.kt               # Aktivitas daftar riwayat seluruh transaksi
+├── StatistikFragment.kt             # Fragment analisis & statistik keuangan
+├── TransactionAdapter.kt            # Adapter RecyclerView transaksi
+├── TransactionConfirmationSheet.kt  # BottomSheet konfirmasi draf transaksi sebelum disimpan
+├── VoiceActivity.kt                 # Aktivitas perekaman suara untuk pencatatan audio
+├── VoiceVisualizer.kt               # Custom View visualizer gelombang suara
+└── WeeklyBarChartView.kt            # Custom View grafik mingguan
+```
