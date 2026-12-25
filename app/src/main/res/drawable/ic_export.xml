@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Bentuk kertas dan lipatan -->
+    <path
+        android:pathData="M19,10V4a1,1 0,0 0,-1 -1H9.914a1,1 0,0 0,-0.707 0.293L5.293,7.207A1,1 0,0 0,5 7.914V20a1,1 0,0 0,1 1h12a1,1 0,0 0,1 -1v-2M10,3v4a1,1 0,0 1,-1 1H5"
+        android:strokeColor="#000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- Panah export -->
+    <path
+        android:pathData="M10,14h9m0,0l-2,-2m2,2l-2,2"
+        android:strokeColor="#000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent" />
+
+</vector>
