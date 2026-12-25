@@ -26,8 +26,8 @@ class TransactionConfirmationSheet(
 ) {
     private var selectedType: String = draft.type
     private var selectedCategory: String =
-        draft.category?.takeIf { it in CategoryCatalog.forType(selectedType) }
-            ?: CategoryCatalog.forType(selectedType).first()
+        draft.category?.takeIf { it in CategoryCatalog.forType(selectedType, context) }
+            ?: CategoryCatalog.forType(selectedType, context).first()
     private var selectedDate: Long = draft.dateMillis
 
     private lateinit var dialog: BottomSheetDialog
@@ -115,7 +115,7 @@ class TransactionConfirmationSheet(
         }
 
         btnCategory.setOnClickListener {
-            val categories = CategoryCatalog.forType(selectedType)
+            val categories = CategoryCatalog.forType(selectedType, context)
             AlertDialog.Builder(context)
                 .setTitle("Pilih kategori")
                 .setItems(categories.toTypedArray()) { _, which ->
@@ -160,7 +160,7 @@ class TransactionConfirmationSheet(
     }
 
     private fun ensureCategoryForType() {
-        val categories = CategoryCatalog.forType(selectedType)
+        val categories = CategoryCatalog.forType(selectedType, context)
         if (selectedCategory !in categories) {
             selectedCategory = categories.first()
         }

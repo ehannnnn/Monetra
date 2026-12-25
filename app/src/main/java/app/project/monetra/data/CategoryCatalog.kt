@@ -24,8 +24,49 @@ object CategoryCatalog {
 
     val all: List<String> = (expense + income).distinct()
 
-    fun forType(type: String): List<String> =
-        if (type == TransactionEntity.TYPE_INCOME) income else expense
+    fun customExpense(context: Context?): List<String> {
+        if (context == null) return emptyList()
+        val prefs = context.applicationContext.getSharedPreferences("monetra_custom_cats", Context.MODE_PRIVATE)
+        val set = prefs.getStringSet("saved_cats", emptySet()) ?: emptySet()
+        val list = mutableListOf<String>()
+        for (item in set) {
+            val parts = item.split("|")
+            if (parts.size == 4) {
+                val name = parts[0]
+                val isIncome = parts[3].toBoolean()
+                if (!isIncome) {
+                    list.add(name)
+                }
+            }
+        }
+        return list
+    }
+
+    fun customIncome(context: Context?): List<String> {
+        if (context == null) return emptyList()
+        val prefs = context.applicationContext.getSharedPreferences("monetra_custom_cats", Context.MODE_PRIVATE)
+        val set = prefs.getStringSet("saved_cats", emptySet()) ?: emptySet()
+        val list = mutableListOf<String>()
+        for (item in set) {
+            val parts = item.split("|")
+            if (parts.size == 4) {
+                val name = parts[0]
+                val isIncome = parts[3].toBoolean()
+                if (isIncome) {
+                    list.add(name)
+                }
+            }
+        }
+        return list
+    }
+
+    fun expense(context: Context? = null): List<String> = (expense + customExpense(context)).distinct()
+    fun income(context: Context? = null): List<String> = (income + customIncome(context)).distinct()
+
+    fun forType(type: String, context: Context? = null): List<String> =
+        if (type == TransactionEntity.TYPE_INCOME) income(context) else expense(context)
+
+    fun all(context: Context? = null): List<String> = (expense(context) + income(context)).distinct()
 
     fun iconFor(category: String): Int = iconFor(null, category)
 

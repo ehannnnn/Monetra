@@ -5,8 +5,13 @@ import android.os.Bundle
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
+import android.view.ViewGroup
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import app.project.monetra.data.AccountRepository
@@ -33,6 +38,22 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_main)
+        window.statusBarColor = ContextCompat.getColor(this, R.color.monetra_bg)
+        window.navigationBarColor = ContextCompat.getColor(this, android.R.color.white)
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { _, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            findViewById<View>(R.id.bottomNav).updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                bottomMargin = systemBars.bottom
+            }
+            insets
+        }
+
+        window.setSoftInputMode(
+            WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
+        )
 
         val session = SessionManager(this)
 
@@ -51,10 +72,6 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 else -> {
-                    setContentView(R.layout.activity_main)
-                    window.setSoftInputMode(
-                        WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
-                    )
                     notificationPopup = findViewById(R.id.notificationPopup)
                     tvPopupTitle = findViewById(R.id.tvPopupTitle)
                     tvPopupMessage = findViewById(R.id.tvPopupMessage)
