@@ -9,21 +9,29 @@ Dengan Monetra, pengguna dapat memantau kesehatan finansial mereka melalui ringk
 
 ## ✨ Fitur Utama
 1. **Pencatatan Transaksi Pintar (AI & Natural Language Processing)**
-   - Ekstraksi otomatis nominal, kategori, dan tanggal dari kalimat sehari-hari (contoh: *"nasi padang 20rb"*, *"tadi beli bensin 30 ribu"*).
-   - Mendukung input suara (*Voice Input*) dengan transkripsi otomatis ke dalam chat transaksi.
-   - Dual-engine: Menggunakan Google Gemini API dengan fallback otomatis ke *Rule-Based Parser* jika AI tidak aktif atau offline.
+  - Ekstraksi otomatis nominal, kategori, dan tanggal dari kalimat sehari-hari (contoh: *"nasi padang 20rb"*, *"tadi beli bensin 30 ribu"*).
+  - Mendukung input suara (*Voice Input*) dengan transkripsi otomatis ke dalam chat transaksi.
+  - Dual-engine: Menggunakan Google Gemini API dengan fallback otomatis ke *Rule-Based Parser* jika AI tidak aktif atau offline.
 2. **Manajemen Kategori Kustom & Bawaan**
-   - Menyediakan kategori bawaan (*pre-built*) untuk pengeluaran dan pemasukan.
-   - Memungkinkan pengguna membuat kategori kustom baru lengkap dengan pilihan ikon dan warna aksen yang otomatis terintegrasi langsung ke sistem chat transaksi dan parser AI/Regex.
+  - Menyediakan kategori bawaan (*pre-built*) untuk pengeluaran dan pemasukan.
+  - Memungkinkan pengguna membuat kategori kustom baru lengkap dengan pilihan ikon dan warna aksen yang otomatis terintegrasi langsung ke sistem chat transaksi dan parser AI/Regex.
 3. **Dashboard & Statistik Keuangan**
-   - Menampilkan ringkasan total saldo, pemasukan, dan pengeluaran secara real-time.
-   - Grafik interaktif (*Bar Chart*, *Donut Chart*, *Weekly Bar Chart*) untuk menganalisis tren pengeluaran dan kategori tertinggi.
+  - Menampilkan ringkasan total saldo, pemasukan, dan pengeluaran secara real-time.
+  - Grafik interaktif (*Bar Chart*, *Donut Chart*, *Weekly Bar Chart*) untuk menganalisis tren pengeluaran dan kategori tertinggi.
 4. **Riwayat & Laporan Transaksi**
-   - Daftar riwayat transaksi lengkap dengan filter tanggal dan kategori, serta opsi pencarian dan penghapusan transaksi.
+  - Daftar riwayat transaksi lengkap dengan filter tanggal dan kategori, serta opsi pencarian dan penghapusan transaksi.
 5. **Keamanan & Autentikasi**
-   - Perlindungan data pribadi dan akses aplikasi menggunakan PIN serta autentikasi biometrik (*Fingerprint / Face Unlock* via AndroidX Biometric).
+  - Perlindungan data pribadi dan akses aplikasi menggunakan PIN serta autentikasi biometrik (*Fingerprint / Face Unlock* via AndroidX Biometric).
 6. **Notifikasi & Pengingat Keuangan**
-   - Sistem notifikasi dalam aplikasi untuk mencatat riwayat aktivitas dan konfirmasi penyimpanan transaksi.
+  - Sistem notifikasi dalam aplikasi untuk mencatat riwayat aktivitas dan konfirmasi penyimpanan transaksi.
+
+---
+
+## 📸 Tampilan Aplikasi
+
+| Beranda | Pencatatan Transaksi | Statistik | Profil |
+| :---: | :---: | :---: | :---: |
+| <img src="Screenshot/Beranda.png" alt="Beranda" width="200"/> | <img src="Screenshot/Pencatatan%20Transaksi.png" alt="Pencatatan Transaksi" width="200"/> | <img src="Screenshot/Statistik.png" alt="Statistik" width="200"/> | <img src="Screenshot/Profil.png" alt="Profil" width="200"/> |
 
 ---
 
@@ -56,13 +64,13 @@ graph TD
 ```
 
 1. **UI Layer (Presentation)**:
-   - Terdiri dari `Activity` dan `Fragment` (`MainActivity`, `ChatFragment`, `DashboardFragment`, `StatistikFragment`, `RiwayatActivity`, `CategoryActivity`, `VoiceActivity`, `TransactionConfirmationSheet`, dll.) yang menangani interaksi pengguna dan pembaruan UI.
+  - Terdiri dari `Activity` dan `Fragment` (`MainActivity`, `ChatFragment`, `DashboardFragment`, `StatistikFragment`, `RiwayatActivity`, `CategoryActivity`, `VoiceActivity`, `TransactionConfirmationSheet`, dll.) yang menangani interaksi pengguna dan pembaruan UI.
 2. **AI & Interpreter Layer**:
-   - `TransactionInterpreter`: Mengkoordinasikan pemrosesan teks input pengguna.
-   - `GeminiClient`: Mengirimkan *prompt* ke Google Gemini API untuk ekstraksi data berbasis AI.
-   - `RuleBasedParser`: Melakukan ekstraksi nominal, tanggal, dan deteksi kategori berbasis aturan (Regex & Keyword Matching), termasuk mendeteksi kategori kustom buatan pengguna.
+  - `TransactionInterpreter`: Mengkoordinasikan pemrosesan teks input pengguna.
+  - `GeminiClient`: Mengirimkan *prompt* ke Google Gemini API untuk ekstraksi data berbasis AI.
+  - `RuleBasedParser`: Melakukan ekstraksi nominal, tanggal, dan deteksi kategori berbasis aturan (Regex & Keyword Matching), termasuk mendeteksi kategori kustom buatan pengguna.
 3. **Data / Repository Layer**:
-   - Berisi `TransactionRepository`, `AccountRepository`, `NotificationRepository`, serta DAO (`TransactionDao`, dll.) yang menjembatani akses ke **Room Database** dan SharedPreferences.
+  - Berisi `TransactionRepository`, `AccountRepository`, `NotificationRepository`, serta DAO (`TransactionDao`, dll.) yang menjembatani akses ke **Room Database** dan SharedPreferences.
 
 ---
 
