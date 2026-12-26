@@ -20,6 +20,8 @@ import androidx.core.view.WindowInsetsCompat
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.view.View
+import app.project.monetra.data.NotificationRepository
 import java.util.Locale
 
 class VoiceActivity : AppCompatActivity() {
@@ -40,6 +42,9 @@ class VoiceActivity : AppCompatActivity() {
     private lateinit var btnCancelVoice: TextView
     private lateinit var btnUseTranscript: TextView
     private var latestTranscript: String = ""
+
+    private lateinit var notificationRepository: NotificationRepository
+    private lateinit var notificationDot: View
 
     private val timerHandler = Handler(Looper.getMainLooper())
     private var recordingStartTime = 0L
@@ -157,6 +162,30 @@ class VoiceActivity : AppCompatActivity() {
             )
 
             insets
+        }
+
+        notificationRepository = NotificationRepository(this)
+        notificationDot = findViewById(R.id.notificationDot)
+
+        findViewById<View>(R.id.btnNotification).setOnClickListener {
+            NotificationDialog.show(
+                this,
+                notificationRepository
+            ) {
+                updateNotificationDot()
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateNotificationDot()
+    }
+
+    private fun updateNotificationDot() {
+        notificationRepository.loadUnreadCount { count ->
+            notificationDot.visibility =
+                if (count > 0) View.VISIBLE else View.GONE
         }
     }
 
