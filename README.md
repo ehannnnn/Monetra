@@ -138,3 +138,12 @@ app/src/main/java/app/project/monetra/
 ├── VoiceVisualizer.kt               # Custom View visualizer gelombang suara
 └── WeeklyBarChartView.kt            # Custom View grafik mingguan
 ```
+
+---
+
+## 🔒 Data Deletion Policy / Kebijakan Penghapusan Data
+Monetra is a local-first personal finance application. All financial records, profiles, and custom categories are stored securely and 100% locally on your device using Room Database and local storage. We do not store your personal financial data on any external servers.
+
+**How to delete your data:**
+- You can delete all your data at any time directly within the app by clearing the app data from your Android device settings (`Settings -> Apps -> Monetra -> Storage -> Clear Data`), or by simply uninstalling the application from your device.
+- For any privacy or data-related inquiries, please open an issue or contact us via our GitHub repository.
