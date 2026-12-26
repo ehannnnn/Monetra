@@ -1,4 +1,3 @@
-
 package app.project.monetra
 
 import android.content.Intent
@@ -22,6 +21,14 @@ import app.project.monetra.data.UserEntity
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.lifecycle.lifecycleScope
+import app.project.monetra.data.BackupExportManager
+import app.project.monetra.data.BackupData
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import androidx.activity.result.contract.ActivityResultContracts
+import android.net.Uri
+import app.project.monetra.data.BackupImportManager
 
 class ProfileFragment : Fragment(R.layout.fragment_profile) {
 
@@ -36,6 +43,236 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
     private var currentUser: UserEntity? = null
 
     private var rootView: View? = null
+
+
+    private var pendingBackupJson: String? = null
+
+    private val exportBackupLauncher =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+            if (uri != null) {
+                saveBackupToUri(uri)
+            } else {
+                pendingBackupJson = null
+            }
+        }
+
+
+    private fun saveBackupToUri(uri: Uri) {
+        val json = pendingBackupJson ?: return
+        pendingBackupJson = null
+
+        val context = requireContext()
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    context.contentResolver.openOutputStream(uri)?.use { output ->
+                        output.write(json.toByteArray(Charsets.UTF_8))
+                    } ?: throw Exception("File tidak dapat disimpan.")
+                }
+
+                if (!isAdded) return@launch
+
+                Toast.makeText(
+                    context,
+                    "Backup berhasil disimpan.",
+                    Toast.LENGTH_LONG
+                ).show()
+
+            } catch (e: Exception) {
+                if (isAdded) {
+                    Toast.makeText(
+                        context,
+                        "Gagal menyimpan backup: ${e.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
+
+    private val importBackupLauncher =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+            uri?.let {
+                handleSelectedBackup(it)
+            }
+        }
+
+    private fun showImportModeDialog(backup: BackupData) {
+        val (dialogView, dialog) = showCustomImportDialog(
+            R.layout.dialog_import_mode
+        )
+
+        dialogView.findViewById<TextView>(R.id.tvImportDescription).text =
+            "Ditemukan ${backup.transactions.size} transaksi dan " +
+                    "${backup.customCategories.size} kategori custom.\n\n" +
+                    "Pilih bagaimana data backup akan diterapkan."
+
+        dialogView.findViewById<View>(R.id.btnMergeImport)
+            .setOnClickListener {
+                dialog.dismiss()
+                showMergeConfirmation(backup)
+            }
+
+        dialogView.findViewById<View>(R.id.btnReplaceImport)
+            .setOnClickListener {
+                dialog.dismiss()
+                showReplaceConfirmation(backup)
+            }
+
+        dialogView.findViewById<View>(R.id.btnCancelImport)
+            .setOnClickListener {
+                dialog.dismiss()
+            }
+    }
+
+    private fun showMergeConfirmation(backup: BackupData) {
+        val (dialogView, dialog) = showCustomImportDialog(
+            R.layout.dialog_confirm_merge
+        )
+
+        dialogView.findViewById<TextView>(R.id.tvMergeDescription).text =
+            "Ditemukan ${backup.transactions.size} transaksi dan " +
+                    "${backup.customCategories.size} kategori custom.\n\n" +
+                    "Data backup akan ditambahkan ke data yang sudah ada. " +
+                    "Transaksi lama tidak akan dihapus."
+
+        dialogView.findViewById<View>(R.id.btnCancelMerge)
+            .setOnClickListener {
+                dialog.dismiss()
+            }
+
+        dialogView.findViewById<View>(R.id.btnConfirmMerge)
+            .setOnClickListener {
+                dialog.dismiss()
+
+                performImportBackup(
+                    backup,
+                    BackupImportManager.ImportMode.MERGE
+                )
+            }
+    }
+
+    private fun showImportResultDialog(
+        title: String,
+        message: String
+    ) {
+        val (dialogView, dialog) = showCustomImportDialog(
+            R.layout.dialog_import_result
+        )
+
+        dialogView.findViewById<TextView>(R.id.tvImportResultTitle).text =
+            title
+
+        dialogView.findViewById<TextView>(R.id.tvImportResultMessage).text =
+            message
+
+        dialogView.findViewById<View>(R.id.btnCloseImportResult)
+            .setOnClickListener {
+                dialog.dismiss()
+            }
+    }
+
+    private fun showReplaceConfirmation(backup: BackupData) {
+        val (dialogView, dialog) = showCustomImportDialog(
+            R.layout.dialog_confirm_replace
+        )
+
+        dialogView.findViewById<View>(R.id.btnCancelReplace)
+            .setOnClickListener {
+                dialog.dismiss()
+            }
+
+        dialogView.findViewById<View>(R.id.btnConfirmReplace)
+            .setOnClickListener {
+                dialog.dismiss()
+
+                performImportBackup(
+                    backup,
+                    BackupImportManager.ImportMode.REPLACE
+                )
+            }
+    }
+    private fun performImportBackup(
+        backup: BackupData,
+        mode: BackupImportManager.ImportMode
+    ) {
+        val context = requireContext()
+
+        val progressDialog = AlertDialog.Builder(context)
+            .setMessage("Sedang mengimpor data...")
+            .setCancelable(false)
+            .create()
+
+        progressDialog.show()
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val result = BackupImportManager(context)
+                    .importBackup(backup, mode)
+
+                if (!isAdded) return@launch
+
+                result.onSuccess { importResult ->
+                    val message = if (
+                        mode == BackupImportManager.ImportMode.REPLACE
+                    ) {
+                        "Data transaksi dan kategori berhasil diganti " +
+                                "menggunakan file backup."
+                    } else {
+                        "Transaksi ditambahkan: ${importResult.transactionsAdded}\n" +
+                                "Kategori ditambahkan: ${importResult.categoriesAdded}\n" +
+                                "Kategori dilewati: ${importResult.categoriesSkipped}"
+                    }
+
+                    showImportResultDialog(
+                        "Import Berhasil!",
+                        message
+                    )
+
+                    // Perbarui jumlah transaksi di halaman Profil.
+                    loadProfile()
+
+                }.onFailure { error ->
+                    showImportResultDialog(
+                        "Import Gagal!",
+                        error.message ?: "Terjadi kesalahan saat mengimpor data."
+                    )
+                }
+
+            } catch (e: Exception) {
+                if (isAdded) {
+                    showImportResultDialog(
+                        "Import Gagal!",
+                        e.message ?: "Terjadi kesalahan saat mengimpor data."
+                    )
+                }
+            } finally {
+                progressDialog.dismiss()
+            }
+        }
+    }
+
+    private fun showCustomImportDialog(layoutId: Int): Pair<View, AlertDialog> {
+        val dialogView = layoutInflater.inflate(layoutId, null)
+
+        val dialog = AlertDialog.Builder(requireContext())
+            .setView(dialogView)
+            .create()
+
+        dialog.show()
+
+        dialog.window?.setBackgroundDrawableResource(
+            android.R.color.transparent
+        )
+
+        dialog.window?.setLayout(
+            (resources.displayMetrics.widthPixels * 0.88).toInt(),
+            android.view.WindowManager.LayoutParams.WRAP_CONTENT
+        )
+
+        return Pair(dialogView, dialog)
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -78,6 +315,8 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         setupDeleteAllData()
         setupPrivacyPolicy()
         setupAboutMonetra()
+        setupExportBackup()
+        setupImportBackup()
 
         loadProfile()
     }
@@ -88,6 +327,52 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         updateNotificationDot()
     }
 
+    private fun setupImportBackup() {
+        val importButton = rootView?.findViewById<View>(R.id.btnImportBackup)
+            ?: return
+
+        importButton.setOnClickListener {
+            importBackupLauncher.launch(
+                arrayOf("application/json", "text/json", "application/octet-stream")
+            )
+        }
+    }
+    private fun handleSelectedBackup(uri: Uri) {
+        val context = requireContext()
+
+        val progressDialog = AlertDialog.Builder(context)
+            .setMessage("Sedang memeriksa file backup...")
+            .setCancelable(false)
+            .create()
+
+        progressDialog.show()
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val result = BackupImportManager(context).readBackup(uri)
+
+                if (!isAdded) return@launch
+
+                result.onSuccess { backup ->
+                    showImportModeDialog(backup)
+                }.onFailure { error ->
+                    showImportResultDialog(
+                        "File Tidak Valid!",
+                        error.message ?: "File backup tidak dapat dibaca."
+                    )
+                }
+            } catch (e: Exception) {
+                if (isAdded) {
+                    showImportResultDialog(
+                        "Import Gagal!",
+                        e.message ?: "Terjadi kesalahan saat membaca file."
+                    )
+                }
+            } finally {
+                progressDialog.dismiss()
+            }
+        }
+    }
     private fun updateNotificationDot() {
         notificationRepository.loadUnreadCount { count ->
             if (!isAdded || rootView == null) return@loadUnreadCount
@@ -487,6 +772,61 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         dialog.window?.setBackgroundDrawableResource(
             android.R.color.transparent
         )
+    }
+
+    private fun setupExportBackup() {
+        val exportButton = rootView?.findViewById<View>(R.id.btnExportBackup)
+            ?: return
+
+        exportButton.setOnClickListener {
+            val context = requireContext()
+
+            val progressDialog = AlertDialog.Builder(context)
+                .setMessage("Sedang menyiapkan file backup...")
+                .setCancelable(false)
+                .create()
+
+            exportButton.isEnabled = false
+            progressDialog.show()
+
+            viewLifecycleOwner.lifecycleScope.launch {
+                try {
+                    val result = BackupExportManager(context).createBackupJson()
+
+                    if (!isAdded) return@launch
+
+                    result.onSuccess { json ->
+                        pendingBackupJson = json
+
+                        val date = SimpleDateFormat(
+                            "yyyyMMdd_HHmm",
+                            Locale.getDefault()
+                        ).format(Date())
+
+                        exportBackupLauncher.launch(
+                            "monetra_backup_$date.json"
+                        )
+                    }.onFailure { error ->
+                        Toast.makeText(
+                            context,
+                            "Export gagal: ${error.message ?: "Terjadi kesalahan"}",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                } catch (e: Exception) {
+                    if (isAdded) {
+                        Toast.makeText(
+                            context,
+                            "Export gagal: ${e.message ?: "Terjadi kesalahan"}",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                } finally {
+                    progressDialog.dismiss()
+                    exportButton.isEnabled = true
+                }
+            }
+        }
     }
 
     private fun setupDeleteAllData() {
