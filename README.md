@@ -1,7 +1,7 @@
 # Monetra 💰📱
 
 ## 📝 Deskripsi & Definisi Aplikasi
-**Monetra** adalah aplikasi pencatatan dan pengelolaan keuangan pribadi berbasis Android yang dirancang dengan antarmuka modern, interaktif, dan intuitif. Monetra memanfaatkan kecerdasan buatan (**Google Gemini API**) serta **Rule-Based Parser** (Regex) untuk memungkinkan pengguna mencatat transaksi keuangan (pemasukan dan pengeluaran) secara instan dan natural hanya melalui percakapan teks (*chat*) atau suara (*voice input*). 
+**Monetra** adalah aplikasi pencatatan dan pengelolaan keuangan pribadi berbasis Android yang dirancang dengan antarmuka modern, interaktif, dan intuitif. Monetra memanfaatkan kecerdasan buatan (**(Google Gemini API dan Groq API)**) serta **Rule-Based Parser** (Regex) untuk memungkinkan pengguna mencatat transaksi keuangan (pemasukan dan pengeluaran) secara instan dan natural hanya melalui percakapan teks (*chat*) atau suara (*voice input*). 
 
 Dengan Monetra, pengguna dapat memantau kesehatan finansial mereka melalui ringkasan saldo, grafik statistik interaktif, manajemen kategori fleksibel (bawaan maupun kustom), serta fitur keamanan biometrik.
 
@@ -11,7 +11,7 @@ Dengan Monetra, pengguna dapat memantau kesehatan finansial mereka melalui ringk
 1. **Pencatatan Transaksi Pintar (AI & Natural Language Processing)**
   - Ekstraksi otomatis nominal, kategori, dan tanggal dari kalimat sehari-hari (contoh: *"nasi padang 20rb"*, *"tadi beli bensin 30 ribu"*).
   - Mendukung input suara (*Voice Input*) dengan transkripsi otomatis ke dalam chat transaksi.
-  - Dual-engine: Menggunakan Google Gemini API dengan fallback otomatis ke *Rule-Based Parser* jika AI tidak aktif atau offline.
+  - Multi-provider AI: Menggunakan Google Gemini API dan Groq API dengan mekanisme fallback antarpenyedia AI. Jika layanan AI tidak tersedia atau gagal memproses permintaan, aplikasi dapat menggunakan Rule-Based Parser sebagai alternatif pemrosesan lokal.
 2. **Manajemen Kategori Kustom & Bawaan**
   - Menyediakan kategori bawaan (*pre-built*) untuk pengeluaran dan pemasukan.
   - Memungkinkan pengguna membuat kategori kustom baru lengkap dengan pilihan ikon dan warna aksen yang otomatis terintegrasi langsung ke sistem chat transaksi dan parser AI/Regex.
@@ -53,7 +53,10 @@ Dengan Monetra, pengguna dapat memantau kesehatan finansial mereka melalui ringk
 - **Database & Penyimpanan Lokal**: 
   - Room Database (`Room`, `Room KTX`, `KSP` for SQLite ORM)
   - SharedPreferences (untuk sesi pengguna, pengaturan AI, dan penyimpanan kategori kustom)
-- **AI & NLP**: Google Gemini API (`v1beta` HTTP client with JSON response parsing)
+- **AI & NLP**:
+    - Google Gemini API (HTTP client dengan JSON response parsing).
+    - Groq API (HTTP client dengan JSON response parsing).
+    - Rule-Based Parser (Regex dan Keyword Matching).
 - **Keamanan**: AndroidX Biometric Library (`androidx.biometric`)
 - **Build System**: Gradle with Kotlin DSL (`build.gradle.kts`), Android Gradle Plugin (AGP)
 - **Backup & Data Serialization**:
@@ -93,6 +96,7 @@ Struktur direktori utama proyek di dalam `app/src/main/java/app/project/monetra/
 app/src/main/java/app/project/monetra/
 ├── ai/
 │   ├── GeminiClient.kt              # Klien API Google Gemini untuk ekstraksi transaksi AI
+│   ├── GroqClient.kt                # Klien API Groq
 │   ├── RuleBasedParser.kt           # Parser berbasis aturan & regex untuk ekstraksi teks
 │   ├── TransactionDraft.kt          # Model data draf hasil ekstraksi teks/suara
 │   └── TransactionInterpreter.kt    # Koordinator pemrosesan teks (AI + Rule-Based)
@@ -142,9 +146,16 @@ app/src/main/java/app/project/monetra/
 ---
 
 ## 🔒 Data Deletion Policy / Kebijakan Penghapusan Data
-Monetra is a local-first personal finance application. All financial records, profiles, and custom categories are stored securely and 100% locally on your device using Room Database and local storage. We do not store your personal financial data on any external servers.
+
+Monetra is a local-first personal finance application. Financial records, account profiles, and custom categories are primarily stored locally on your device using Room Database and SharedPreferences.
+
+When AI-powered transaction processing is enabled, transaction input text may be sent to third-party AI providers, such as Google Gemini or Groq, to extract transaction information. Data processing by these providers is subject to their respective privacy policies and terms of service.
+
+Monetra does not operate its own external server to store users' financial records.
 
 **How to delete your data:**
-- **In-App Deletion**: You can delete all your financial data and reset your account at any time directly inside the app by going to **Profile -> Hapus Semua Data (Delete All Data)**.
-- **Device Settings**: You can also delete all data by clearing the app data from your Android device settings (`Settings -> Apps -> Monetra -> Storage -> Clear Data`), or by simply uninstalling the application from your device.
-- For any privacy or data-related inquiries, please open an issue or contact us via our GitHub repository.
+
+- **In-App Deletion**: You can delete your locally stored financial data and reset your account through Profile -> Hapus Semua Data (Delete All Data).
+- **Device Settings**: You can also delete local application data through Android Settings -> Apps -> Monetra -> Storage -> Clear Data, or by uninstalling the application.
+- **Backup Files**: JSON backup files previously exported by users are not automatically deleted when application data is cleared. These files must be deleted manually from their storage location.
+- **Privacy Inquiries**: For privacy or data-related inquiries, please open an issue or contact us through our GitHub repository.

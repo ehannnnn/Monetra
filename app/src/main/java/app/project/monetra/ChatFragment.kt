@@ -156,7 +156,7 @@ class ChatFragment : Fragment(R.layout.fragment_chat) {
             if (interpreter.isAiConfigured()) {
                 "Asisten AI siap mengenali nominal & kategori otomatis."
             } else {
-                "Mode dasar aktif. Tambahkan GEMINI_API_KEY untuk mengaktifkan AI."
+                "Mode dasar aktif. Periksa konfigurasi API Key untuk mengaktifkan AI."
             }
     }
 

@@ -34,6 +34,7 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_OPEN_CHAT = "extra_open_chat"
+        const val EXTRA_OPEN_PROFILE = "extra_open_profile"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -154,12 +155,22 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun handleNavigationIntent(intent: Intent?) {
-        if (intent?.getBooleanExtra(EXTRA_OPEN_CHAT, false) == true) {
-            if (navController.currentDestination?.id != R.id.chatFragment) {
-                navController.navigate(R.id.chatFragment)
+        when {
+            intent?.getBooleanExtra(EXTRA_OPEN_PROFILE, false) == true -> {
+                if (navController.currentDestination?.id != R.id.profileFragment) {
+                    navController.navigate(R.id.profileFragment)
+                }
+
+                intent.removeExtra(EXTRA_OPEN_PROFILE)
             }
 
-            intent.removeExtra(EXTRA_OPEN_CHAT)
+            intent?.getBooleanExtra(EXTRA_OPEN_CHAT, false) == true -> {
+                if (navController.currentDestination?.id != R.id.chatFragment) {
+                    navController.navigate(R.id.chatFragment)
+                }
+
+                intent.removeExtra(EXTRA_OPEN_CHAT)
+            }
         }
     }
 
