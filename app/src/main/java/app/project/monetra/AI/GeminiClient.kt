@@ -1,31 +1,26 @@
 package app.project.monetra.ai
 
-import android.content.Context
 import android.os.SystemClock
 import android.util.Log
-import app.project.monetra.data.CategoryCatalog
-import app.project.monetra.data.TransactionEntity
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
 import java.net.URL
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
 class GeminiClient(
     private val apiKey: String,
     private val model: String
-) {
+) : AiClient {
+    override val label = "Gemini"
+
     // GEMINI_MODEL boleh berisi beberapa nama dipisah koma. Urutan = prioritas.
     // Contoh: "model-a, model-b, model-c"
     private val models: List<String> =
         model.split(',').map { it.trim() }.filter { it.isNotEmpty() }
 
-    fun isConfigured(): Boolean = apiKey.isNotBlank() && models.isNotEmpty()
+    override fun isConfigured(): Boolean = apiKey.isNotBlank() && models.isNotEmpty()
 
     private sealed class Reply {
         class Ok(val body: String) : Reply()
@@ -52,7 +47,11 @@ class GeminiClient(
         val goneModels: MutableSet<String> = ConcurrentHashMap.newKeySet<String>()
     }
 
-    fun interpret(text: String, now: Long = System.currentTimeMillis(), context: Context? = null): TransactionDraft? {
+    /** Pintasan untuk pemanggil lama yang tidak menyebut waktu dan batas. */
+    fun interpret(text: String): TransactionDraft? =
+        interpret(text, System.currentTimeMillis(), TOTAL_BUDGET_MS)
+
+    override fun interpret(text: String, now: Long, budgetMs: Long): TransactionDraft? {
         if (!isConfigured()) return null
 
         return try {
@@ -61,7 +60,7 @@ class GeminiClient(
                     "systemInstruction",
                     JSONObject().put(
                         "parts",
-                        JSONArray().put(JSONObject().put("text", systemPrompt(now, context)))
+                        JSONArray().put(JSONObject().put("text", TransactionPrompt.system(now)))
                     )
                 )
                 put(
@@ -72,7 +71,7 @@ class GeminiClient(
                             put(
                                 "parts",
                                 JSONArray().put(
-                                    JSONObject().put("text", "Kalimat pengguna: \"$text\"")
+                                    JSONObject().put("text", TransactionPrompt.user(text))
                                 )
                             )
                         }
@@ -87,7 +86,7 @@ class GeminiClient(
                 )
             }
 
-            val response = post(payload.toString()) ?: return null
+            val response = post(payload.toString(), budgetMs) ?: return null
 
             val root = JSONObject(response)
             val candidates = root.optJSONArray("candidates") ?: return null
@@ -98,7 +97,7 @@ class GeminiClient(
             val rawText = parts.optJSONObject(0)?.optString("text").orEmpty()
             if (rawText.isBlank()) return null
 
-            parseDraft(JSONObject(stripCodeFence(rawText)), now, context)
+            TransactionPrompt.parseDraft(JSONObject(TransactionPrompt.extractJsonObject(rawText)), now)
         } catch (e: Exception) {
             Log.w(TAG, "Gemini gagal: ${e.javaClass.simpleName}: ${e.message}")
             null
@@ -114,8 +113,8 @@ class GeminiClient(
      * - Total waktu per kalimat dibatasi TOTAL_BUDGET_MS.
      * Mengembalikan isi respons, atau null bila semua model gagal.
      */
-    private fun post(payload: String): String? {
-        val deadline = SystemClock.elapsedRealtime() + TOTAL_BUDGET_MS
+    private fun post(payload: String, budgetMs: Long): String? {
+        val deadline = SystemClock.elapsedRealtime() + minOf(TOTAL_BUDGET_MS, budgetMs)
         val attempts = if (models.size == 1) SINGLE_MODEL_ATTEMPTS else 1
 
         for (name in models) {
@@ -188,96 +187,4 @@ class GeminiClient(
 
     private fun endpoint(name: String): String =
         "https://generativelanguage.googleapis.com/v1beta/models/$name:generateContent"
-
-    private fun parseDraft(json: JSONObject, now: Long, context: Context?): TransactionDraft {
-        val type = when (json.optString("type").uppercase(Locale.US)) {
-            TransactionEntity.TYPE_INCOME -> TransactionEntity.TYPE_INCOME
-            else -> TransactionEntity.TYPE_EXPENSE
-        }
-
-        val amount = json.optLong("amount", 0L).takeIf { it > 0L }
-        val allowedCategories = CategoryCatalog.forType(type, context)
-        val rawCategory = json.optString("category").trim()
-        val category = rawCategory.takeIf { it in allowedCategories } ?: "Lainnya"
-        val description = json.optString("description").trim().ifBlank { category }
-        val dateMillis = parseDate(json.optString("date"), now)
-        val confidence = json.optDouble("confidence", 0.0).toFloat()
-        val note = json.optString("note").trim().ifBlank { null }
-        val needsReview = amount == null || confidence < 0.5f
-
-        return TransactionDraft(
-            type = type,
-            amount = amount,
-            category = category,
-            description = description,
-            dateMillis = dateMillis,
-            source = TransactionDraft.SOURCE_AI,
-            needsReview = needsReview,
-            note = note ?: if (amount == null) "Nominal belum jelas. Periksa sebelum menyimpan." else null
-        )
-    }
-
-    /**
-     * Gemini hanya mengembalikan tanggal (YYYY-MM-DD). Jam diambil dari "sekarang",
-     * sama seperti RuleBasedParser, supaya transaksi tidak tercatat pukul 00:00.
-     */
-    private fun parseDate(raw: String, now: Long): Long {
-        if (raw.isBlank()) return now
-        return try {
-            val format = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { isLenient = false }
-            val day = format.parse(raw) ?: return now
-            val clock = Calendar.getInstance().apply { timeInMillis = now }
-            val result = Calendar.getInstance().apply {
-                timeInMillis = day.time
-                set(Calendar.HOUR_OF_DAY, clock.get(Calendar.HOUR_OF_DAY))
-                set(Calendar.MINUTE, clock.get(Calendar.MINUTE))
-                set(Calendar.SECOND, clock.get(Calendar.SECOND))
-                set(Calendar.MILLISECOND, clock.get(Calendar.MILLISECOND))
-            }.timeInMillis
-            if (result > now) now else result
-        } catch (_: Exception) {
-            now
-        }
-    }
-
-    private fun stripCodeFence(raw: String): String {
-        val trimmed = raw.trim()
-        if (!trimmed.startsWith("```")) return trimmed
-        return trimmed
-            .removePrefix("```json")
-            .removePrefix("```")
-            .removeSuffix("```")
-            .trim()
-    }
-
-    private fun systemPrompt(now: Long, context: Context?): String {
-        val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(now))
-        val expenseList = CategoryCatalog.expense(context).joinToString(", ")
-        val incomeList = CategoryCatalog.income(context).joinToString(", ")
-        return """
-            Anda adalah mesin ekstraksi transaksi keuangan pribadi berbahasa Indonesia.
-            Kembalikan HANYA JSON valid, tanpa markdown dan tanpa penjelasan.
-
-            Skema JSON:
-            {
-              "type": "EXPENSE" atau "INCOME",
-              "amount": angka bulat rupiah (0 jika tidak jelas),
-              "category": nama kategori,
-              "description": deskripsi singkat,
-              "date": "YYYY-MM-DD" atau "",
-              "confidence": angka 0..1,
-              "note": catatan singkat jika ada yang ambigu
-            }
-
-            Aturan:
-            - Pahami bahasa sehari-hari: "20rb", "30 ribu", "1,5 juta", "gaji 4jt".
-            - "tadi", "barusan", "hari ini" berarti hari ini. "kemarin" berarti kemarin.
-            - Jangan menebak nominal jika tidak disebutkan. Isi amount 0 dan jelaskan di note.
-            - Tanggal tidak boleh melewati hari ini.
-            - Pilih kategori hanya dari daftar berikut.
-            - Pengeluaran: $expenseList.
-            - Pemasukan: $incomeList.
-            - Tanggal hari ini: $today.
-        """.trimIndent()
-    }
 }

@@ -18,6 +18,9 @@ fun buildConfigString(value: String): String =
 val geminiApiKey = localProperties.getProperty("GEMINI_API_KEY", "")
 val geminiModel = localProperties.getProperty("GEMINI_MODEL", "gemini-3-flash-preview,gemini-flash-lite-latest,gemini-3.5-flash-lite")
 
+val groqApiKey = localProperties.getProperty("GROQ_API_KEY", "")
+val groqModel = localProperties.getProperty("GROQ_MODEL", "openai/gpt-oss-120b,openai/gpt-oss-20b")
+
 android {
     namespace = "app.project.monetra"
     compileSdk {
@@ -35,6 +38,8 @@ android {
 
         buildConfigField("String", "GEMINI_API_KEY", buildConfigString(geminiApiKey))
         buildConfigField("String", "GEMINI_MODEL", buildConfigString(geminiModel))
+        buildConfigField("String", "GROQ_API_KEY", buildConfigString(groqApiKey))
+        buildConfigField("String", "GROQ_MODEL", buildConfigString(groqModel))
     }
 
     buildFeatures {

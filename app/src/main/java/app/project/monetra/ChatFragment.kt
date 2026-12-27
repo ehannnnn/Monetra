@@ -28,6 +28,7 @@ import app.project.monetra.data.TransactionEntity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.constraintlayout.widget.ConstraintLayout
+import app.project.monetra.ai.GroqClient
 
 class ChatFragment : Fragment(R.layout.fragment_chat) {
 
@@ -98,10 +99,9 @@ class ChatFragment : Fragment(R.layout.fragment_chat) {
         val session = SessionManager(requireContext())
 
         interpreter = TransactionInterpreter(
-            requireContext(),
-            GeminiClient(
-                BuildConfig.GEMINI_API_KEY,
-                BuildConfig.GEMINI_MODEL
+            clients = listOf(
+                GeminiClient(BuildConfig.GEMINI_API_KEY, BuildConfig.GEMINI_MODEL),
+                GroqClient(BuildConfig.GROQ_API_KEY, BuildConfig.GROQ_MODEL)
             ),
             isAiEnabled = { session.isAiEnabled }
         )
