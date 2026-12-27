@@ -311,7 +311,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/space_grotesk_bold"
-                        android:text="Kecerdasan Gemini"
+                        android:text="Asisten AI"
                         android:textColor="@color/monetra_black"
                         android:textSize="13sp"
                         android:textStyle="bold" />

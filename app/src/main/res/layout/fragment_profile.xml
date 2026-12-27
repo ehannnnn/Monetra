@@ -674,7 +674,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/plus_jakarta_sans_regular"
-                            android:text="Ekstraksi pesan otomatis via Gemini"
+                            android:text="Ekstraksi pesan otomatis via Asisten AI"
                             android:textColor="@color/monetra_gray_text"
                             android:textSize="11sp" />
 
@@ -729,7 +729,7 @@
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
                         android:fontFamily="@font/plus_jakarta_sans_regular"
-                        android:text="Teks transaksi dikirim ke Google Gemini secara privat. Matikan untuk beralih ke mode pengenalan teks statis (lokal perangkat)."
+                        android:text="Teks transaksi dikirim ke Asisten AI secara privat. Matikan untuk beralih ke mode pengenalan teks statis (lokal perangkat)."
                         android:textColor="@color/monetra_gray_text"
                         android:textSize="11sp" />
 

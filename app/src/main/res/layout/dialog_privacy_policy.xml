@@ -62,7 +62,7 @@
             android:layout_marginTop="6dp"
             android:fontFamily="@font/plus_jakarta_sans_regular"
             android:lineSpacingExtra="3dp"
-            android:text="Jika fitur Pemahaman AI diaktifkan, teks transaksi yang kamu masukkan dapat dikirim ke layanan Google Gemini untuk membantu mengenali informasi transaksi. Jika fitur ini dinonaktifkan, aplikasi menggunakan pemrosesan teks lokal yang tersedia di perangkat."
+            android:text="Jika fitur Pemahaman AI diaktifkan, teks transaksi yang kamu masukkan dapat dikirim ke layanan Asisten AI untuk membantu mengenali informasi transaksi. Jika fitur ini dinonaktifkan, aplikasi menggunakan pemrosesan teks lokal yang tersedia di perangkat."
             android:textColor="@color/monetra_gray_text"
             android:textSize="12sp" />
 

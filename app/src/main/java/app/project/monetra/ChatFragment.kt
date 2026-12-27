@@ -154,7 +154,7 @@ class ChatFragment : Fragment(R.layout.fragment_chat) {
 
         view.findViewById<TextView>(R.id.tvAiMode).text =
             if (interpreter.isAiConfigured()) {
-                "Gemini siap mengenali nominal & kategori otomatis."
+                "Asisten AI siap mengenali nominal & kategori otomatis."
             } else {
                 "Mode dasar aktif. Tambahkan GEMINI_API_KEY untuk mengaktifkan AI."
             }
@@ -244,7 +244,7 @@ class ChatFragment : Fragment(R.layout.fragment_chat) {
 
         tvAiProcessing.text =
             if (interpreter.isAiConfigured()) {
-                "Gemini sedang mengekstrak nominal, kategori, dan tanggal."
+                "Asisten AI sedang mengekstrak nominal, kategori, dan tanggal."
             } else {
                 "Parser dasar sedang membaca nominal, kategori, dan tanggal."
             }

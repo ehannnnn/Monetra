@@ -357,7 +357,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_marginTop="2dp"
-            android:text="Pemahaman percakapan memakai AI (Google Gemini). Kalimat transaksi dianalisis privat dan bisa dimatikan sewaktu-waktu di menu Profil."
+            android:text="Pemahaman percakapan memakai Asisten AI. Kalimat transaksi dianalisis privat dan bisa dimatikan sewaktu-waktu di menu Profil."
             android:textColor="@color/monetra_gray_text"
             android:textSize="10sp"
             android:fontFamily="@font/plus_jakarta_sans_regular"
