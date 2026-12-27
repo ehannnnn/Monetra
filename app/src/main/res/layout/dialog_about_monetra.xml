@@ -54,7 +54,7 @@
         android:layout_marginTop="6dp"
         android:fontFamily="@font/plus_jakarta_sans_regular"
         android:lineSpacingExtra="4dp"
-        android:text="• Pencatatan transaksi manual, teks, dan suara\n• Pengelolaan pemasukan dan pengeluaran\n• Riwayat dan statistik keuangan\n• Pengelolaan kategori transaksi\n• Bantuan pemahaman transaksi berbasis AI"
+        android:text="• Pencatatan transaksi manual, teks, dan suara\n• Pengelolaan pemasukan dan pengeluaran\n• Riwayat dan statistik keuangan\n• Pengelolaan kategori transaksi\n• Bantuan pemahaman transaksi berbasis AI\n• Backup dan pemulihan data transaksi"
         android:textColor="@color/monetra_gray_text"
         android:textSize="12sp" />
 

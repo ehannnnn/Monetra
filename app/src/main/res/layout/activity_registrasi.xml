@@ -305,7 +305,7 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- ================= CARD INFO AI GEMINI ================= -->
+    <!-- ================= CARD INFO AI ================= -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cardAiInfo"
         android:layout_width="match_parent"

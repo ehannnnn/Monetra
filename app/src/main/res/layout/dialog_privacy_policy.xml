@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:fontFamily="@font/plus_jakarta_sans_regular"
-            android:text="Terakhir diperbarui: Desember 2026"
+            android:text="Terakhir diperbarui: 27 Desember 2026"
             android:textColor="@color/monetra_gray_text"
             android:textSize="11sp" />
 
@@ -43,7 +43,7 @@
             android:layout_marginTop="6dp"
             android:fontFamily="@font/plus_jakarta_sans_regular"
             android:lineSpacingExtra="3dp"
-            android:text="Monetra menyimpan informasi akun, PIN dalam bentuk hash, saldo awal, serta catatan transaksi seperti nominal, kategori, deskripsi, dan tanggal. Data tersebut disimpan secara lokal pada perangkat melalui database Room."
+            android:text="Monetra menyimpan informasi akun, PIN dalam bentuk hash, saldo awal, catatan transaksi, serta kategori transaksi kustom secara lokal pada perangkat melalui database Room dan penyimpanan lokal aplikasi. Pengguna juga dapat mengekspor data transaksi dan kategori kustom melalui fitur Backup &amp; Restore dalam format JSON."
             android:textColor="@color/monetra_gray_text"
             android:textSize="12sp" />
 
@@ -62,7 +62,7 @@
             android:layout_marginTop="6dp"
             android:fontFamily="@font/plus_jakarta_sans_regular"
             android:lineSpacingExtra="3dp"
-            android:text="Jika fitur Pemahaman AI diaktifkan, teks transaksi yang kamu masukkan dapat dikirim ke layanan Asisten AI untuk membantu mengenali informasi transaksi. Jika fitur ini dinonaktifkan, aplikasi menggunakan pemrosesan teks lokal yang tersedia di perangkat."
+            android:text="Jika fitur Pemahaman AI diaktifkan, teks transaksi yang kamu masukkan dapat dikirim ke penyedia layanan AI pihak ketiga untuk membantu mengenali nominal, kategori, dan informasi transaksi lainnya. Penyedia layanan yang digunakan dapat berbeda sesuai ketersediaan. Jika fitur ini dinonaktifkan, aplikasi menggunakan pemrosesan teks lokal yang tersedia di perangkat."
             android:textColor="@color/monetra_gray_text"
             android:textSize="12sp" />
 
@@ -100,7 +100,7 @@
             android:layout_marginTop="6dp"
             android:fontFamily="@font/plus_jakarta_sans_regular"
             android:lineSpacingExtra="3dp"
-            android:text="Kamu dapat menggunakan fitur Hapus Semua Data untuk menghapus akun dan catatan transaksi yang tersimpan secara lokal melalui aplikasi."
+            android:text="Kamu dapat menggunakan fitur Hapus Semua Data untuk menghapus akun dan catatan transaksi yang tersimpan secara lokal melalui aplikasi. File backup JSON yang sebelumnya telah diekspor tidak ikut terhapus dan perlu dihapus secara manual dari lokasi penyimpanannya."
             android:textColor="@color/monetra_gray_text"
             android:textSize="12sp" />
 

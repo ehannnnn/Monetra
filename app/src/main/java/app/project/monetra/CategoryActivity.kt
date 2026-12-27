@@ -91,6 +91,7 @@ class CategoryActivity : AppCompatActivity() {
             startActivity(
                 Intent(this, MainActivity::class.java).apply {
                     addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    putExtra(MainActivity.EXTRA_OPEN_PROFILE, true)
                 }
             )
         }
