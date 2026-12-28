@@ -39,7 +39,7 @@ Dengan Monetra, pengguna dapat memantau kesehatan finansial mereka melalui ringk
 
 | Beranda | Pencatatan Transaksi | Statistik | Profil |
 | :---: | :---: | :---: | :---: |
-| <img src="Screenshot/Beranda.png" alt="Beranda" width="200"/> | <img src="Screenshot/Pencatatan%20Transaksi.png" alt="Pencatatan Transaksi" width="200"/> | <img src="Screenshot/Statistik.png" alt="Statistik" width="200"/> | <img src="Screenshot/Profil.png" alt="Profil" width="200"/> |
+| <img src="Screenshot/Beranda.png" alt="Beranda" width="200"/> | <img src="Screenshot/Pencatatan%20Transaksi.jpeg" alt="Pencatatan Transaksi" width="200"/> | <img src="Screenshot/Statistik.png" alt="Statistik" width="200"/> | <img src="Screenshot/Profil.jpeg" alt="Profil" width="200"/> |
 
 ---
 
