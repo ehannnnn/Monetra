@@ -752,9 +752,13 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         val dialogView = LayoutInflater.from(context)
             .inflate(R.layout.dialog_about_monetra, null)
 
-        val versionName = context.packageManager
-            .getPackageInfo(context.packageName, 0)
-            .versionName ?: "1.0.0"
+        val versionName = try {
+            context.packageManager
+                .getPackageInfo(context.packageName, 0)
+                .versionName ?: BuildConfig.VERSION_NAME
+        } catch (_: Exception) {
+            BuildConfig.VERSION_NAME
+        }
 
         dialogView.findViewById<TextView>(R.id.tvAboutVersion).text =
             "Versi $versionName"
