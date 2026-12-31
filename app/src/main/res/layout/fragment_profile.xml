@@ -916,7 +916,7 @@
                         android:fontFamily="@font/plus_jakarta_sans_bold"
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="4dp"
-                        android:text="v1.1.0 - Stabil"
+                        android:text="v1.2.0 - Stabil"
                         android:textColor="@color/monetra_black"
                         android:textSize="9sp"
                         android:layout_marginRight="10dp"/>
